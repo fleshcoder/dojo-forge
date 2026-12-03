@@ -32,7 +32,7 @@
 - [ ] **終端機視覺與圖表檢核**：
   - 對本章 `README.md` 與 `lessons/*.md` 執行 `python3 engine/check_ascii_diagram.py --markdown <file>` 全數通過（`OK:`，≤ 88 欄、無 Unicode 框線、CJK 對齊正確）。
   - 純終端機教材未殘留無法渲染的 `mermaid` 區塊；正誤對照優先使用 `diff`。
-  - 若本章產出 Tier 2/3 `visuals/*.html`（SVG 或動態流程），皆為零外部 CDN 依賴的單檔 HTML，且於對應 Lesson 附上連結。
+  - 若本章產出 Tier 2/3 `visuals/*.html`（SVG 或動態流程），皆為零外部 CDN 依賴的單檔 HTML、於對應 Lesson 附上連結，且**嚴格遵守書卷編輯風**（暖紙淺色底 `#FAF8F5`、單欄充足留白、明體標題配清晰無襯線內文、克制低飽和雙色、精細 SVG 內距——**禁止暗底霓虹／Cyberpunk 儀表板風格**）。
 
 ---
 
