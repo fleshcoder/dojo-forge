@@ -22,11 +22,12 @@ Render the unified `[PASS] / [FAIL]` verification block from `engine/validation.
 
 ### If All Checks Pass
 1. Celebrate briefly in character (`engine/world.md`) and show the Challenge Complete banner.
-2. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md`), including proposing 1–3 crisp takeaways for `.player/playbook.md` (CD4) and asking the player to confirm/personalize them before writing.
-3. Update `.player/progress.yaml`: mark challenge completed, reset `current_hint_level: 0`, clear the active `checkpoint` fields for this challenge, and schedule review date. Append a concise pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, and breakthrough insight).
+2. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md`), asking the player FIRST to state in 1–2 sentences of their own words what rule/check they will remember before sharpening and saving it to `.player/playbook.md` (CD4).
+3. Update `.player/progress.yaml`: mark challenge completed, record it in `scaffolded_challenges` if Hint 3 or Guided Mode was used, reset `current_hint_level: 0`, clear the active `checkpoint` fields for this challenge, and schedule review date. Append a concise pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, and breakthrough insight).
 4. Optionally deliver the challenge's **CD7 Twist Probe** (if defined in the rubric) as a fun bonus reflection.
-5. Check if all core challenges in the chapter are complete:
-   - If yes: deliver the Chapter Complete banner, update chapter status to `completed`, tease the next chapter's Cliffhanger, and offer `/next` (or `/build-chapter <N+1>` if the next chapter is still `planned`).
+5. Check `course.yaml` → chapter `sequence`:
+   - If all core items in the chapter are done: trigger the **Dynamic Chapter Exit Check** (`engine/rules.md`) before delivering the Chapter Complete banner, teasing the Cliffhanger, and offering `/next` (or `/build-chapter <N+1>` if planned).
+   - Otherwise: guide them smoothly to the next item in `sequence` (interleaved lesson or challenge).
 
 ### If Any Check Fails
 1. Clearly show passed vs failed criteria (with verbatim evidence on passes and specific observable gaps on fails — NEVER leak answers or show the raw rubric).

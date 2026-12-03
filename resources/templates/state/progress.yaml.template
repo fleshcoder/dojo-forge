@@ -44,7 +44,9 @@ chapters:
     status: not-started             # not-started | in-progress | completed | skipped
     lessons: []
     challenges: []
+    scaffolded_challenges: []       # challenges passed using Hint 3 or Guided Mode (triggers targeted Exit Check)
     bonus_completed: false
+    exit_check_passed: false
     skip_quiz_passed:
     quiz_score:
     current_hint_level: 0
@@ -53,7 +55,9 @@ chapters:
     status: not-started
     lessons: []
     challenges: []
+    scaffolded_challenges: []
     bonus_completed: false
+    exit_check_passed: false
     skip_quiz_passed:
     quiz_score:
     current_hint_level: 0

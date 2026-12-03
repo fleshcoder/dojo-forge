@@ -10,9 +10,12 @@ Read `.player/progress.yaml`, `course.yaml`, and `engine/rules.md`.
 
 ## Step 2: Determine Next Target
 1. Within the current chapter:
-   - Unfinished lessons remaining → load next `lessons/YY-*.md` in **Teaching Mode**.
-   - All lessons done, core challenges remaining → load next `challenges/YY-*.md` in **Challenge Mode**.
-   - All core challenges done, optional CD6 Bonus Challenge exists and hasn't been offered → briefly offer the Bonus Challenge or moving to the next chapter.
+   - **Follow `course.yaml` → chapter `sequence`** (interleaved by default, e.g., `lesson-01 → challenge-01 → lesson-02 → challenge-02 → lesson-03 → challenge-03`). Pick the first item in `sequence` not yet recorded in `.player/progress.yaml`'s completed `lessons` / `challenges` for this chapter.
+   - *(Fallback if `sequence` is omitted: alternate unfinished `lesson-XX` and `challenge-XX` where dependencies allow, rather than forcing all lessons before the first challenge.)*
+   - Load `lesson-*` in **Teaching Mode** (ending with its 30-second in-character Micro-Check) and `challenge-*` in **Challenge Mode**.
+   - Once all core items in `sequence` are done:
+     - If `exit_check_passed` is still `false` → run the **Chapter Exit Check** (`engine/rules.md`: 1 cross-lesson synthesis prompt if independent, or 2 targeted transfer questions from `quiz.md` if `scaffolded_challenges` / `weak_spots` exist).
+     - If an optional CD6 Bonus Challenge exists and hasn't been offered → briefly offer the Bonus Challenge or moving to the next chapter.
 2. Moving to the next chapter:
    - Ensure current chapter is marked `completed` in `.player/progress.yaml` and its review cards are scheduled in `review_queue`.
    - Deliver the current chapter's Cliffhanger (`curriculum/chXX-*/README.md`).

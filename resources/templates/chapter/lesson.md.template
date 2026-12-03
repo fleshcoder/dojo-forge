@@ -1,12 +1,12 @@
 # Lesson {{LESSON_NUM}}: {{LESSON_TITLE}}
 
-*{{MENTOR_OPENING_LINE}}*
+> **{{OPENING_CHARACTER}}**: "{{OPENING_REAL_TENSION_LINE}}"
 
 ---
 
 ## Why This Matters
 
-{{PROBLEM_BEFORE_THIS_CONCEPT_EXISTS}}
+{{PROBLEM_IN_WORLD_CONTEXT_NOT_TEXTBOOK_PROSE}}
 
 ---
 
@@ -22,20 +22,30 @@
 
 ---
 
-## See It in Action
+## On the Job (In-World Walkthrough)
 
-{{CONCRETE_EXAMPLE_COMMAND_OR_REAL_CASE_WALKTHROUGH}}
+{{CONCRETE_WALKTHROUGH_USING_OUR_DOJO_CAST_AND_SCENARIO_NO_GENERIC_COMPANY_A}}
 
 ---
 
-## Common Misconception (Pitfall Alert)
+## Pitfall Collision (Character-Driven Misconception)
+
+> **{{MISCONCEPTION_CHARACTER}}**: "{{REALISTIC_BEGINNER_MISTAKE_SAID_BY_CHARACTER}}"
 
 ```diff
 - {{WRONG_ASSUMPTION_OR_BROKEN_PATTERN}}
 + {{CORRECT_MENTAL_MODEL_OR_FIX}}
 ```
 
-- **Why it traps beginners:** {{REALITY_AND_WHY}}
+**{{MENTOR_NAME}}'s breakdown:** {{WHY_THAT_FAILS_AND_WHAT_TO_DO_INSTEAD}}
+
+---
+
+## 30-Second Micro-Check (In-Character Quick Check)
+
+> **{{CHECK_CHARACTER}}**: "{{ONE_SHORT_IN_WORLD_PREDICTION_OR_PUSHBACK_QUESTION_NO_EXAM_TONE}}"
+
+*(Engine rule: wait for the player's 1–2 sentence reply, confirm or patch in 2 sentences, then advance.)*
 
 ---
 
@@ -44,5 +54,7 @@
 - {{TAKEAWAY_1}}
 - {{TAKEAWAY_2}}
 - {{TAKEAWAY_3}}
+
+> **Optional Exam / Practical Mapping:** {{KEEP_SYLLABUS_OR_EXAM_NOTES_HERE_SO_MAIN_BODY_STAYS_IMMERSIVE}}
 
 **Next:** [{{NEXT_ITEM_TITLE}}]({{NEXT_ITEM_LINK}})

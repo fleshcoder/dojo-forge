@@ -17,9 +17,12 @@ chapters:
     title: "{{CH01_TITLE}}"
     status: built            # planned | built
     verifiers: [rubric]
+    # Interleaved default: practice right after learning instead of sitting through 3 lessons in a row
+    sequence: [lesson-01, challenge-01, lesson-02, challenge-02, lesson-03, challenge-03]
   - id: ch02-{{CH02_SLUG}}
     number: 2
     title: "{{CH02_TITLE}}"
     status: planned          # built on demand via /build-chapter 2
     verifiers: [rubric, socratic]
+    sequence: [lesson-01, challenge-01, lesson-02, challenge-02, lesson-03, challenge-03]
   # ...list all planned chapters from BLUEPRINT.md...
