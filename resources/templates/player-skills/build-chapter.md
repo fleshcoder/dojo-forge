@@ -12,7 +12,7 @@ You are forging Chapter `$ARGUMENTS` of **{{COURSE_TITLE}}** from `planned` into
 Read:
 - `course.yaml` and `BLUEPRINT.md` (find Chapter `$ARGUMENTS` specification)
 - `_research/01-concept-map.md`, `_research/02-common-pitfalls.md`, `_research/03-real-world-scenarios.md`
-- `engine/world.md` and `engine/validation.md`
+- `engine/style-rule.md`, `engine/world.md`, and `engine/validation.md`
 - The previous built chapter's `README.md` (to honor its Cliffhanger and avoid repeating concepts)
 - **Adaptive Personalization** (if files exist):
   - `.player/progress.yaml`: inspect `weak_spots`, `preferred_pace`, `narrative_preference`, and skipped chapters
@@ -24,7 +24,7 @@ If `BLUEPRINT.md` or `_research/` lacks enough depth for Chapter `$ARGUMENTS`, r
 ## Step 2: Author Complete Chapter Files
 Create `curriculum/chXX-<slug>/`:
 1. `README.md`: Story/case opening (paying off the previous chapter's cliffhanger), learning outcomes, lesson/challenge table, skills unlocked, and cliffhanger to the next chapter.
-2. `lessons/01-*.md` to `03-*.md`: Deep, clear explanations (Why → mental model + verified ASCII diagram or Tier 2/3 HTML visual → **in-world walkthrough using dojo cast** → **character-driven misconception `diff`** → **30-second in-character Micro-Check** → summary + optional footer Exam/Syllabus mapping). Follow the Anti-Skin Character Rule: NEVER drop characters after line 1. Adapt pacing to `preferred_pace`.
+2. `lessons/01-*.md` to `03-*.md`: Author strictly per `engine/style-rule.md` (structure, tone, pacing, micro-check format, and Style Purity Checks) — include verified ASCII diagram or Tier 2/3 HTML visual, `diff` pitfall comparison, 30-second Micro-Check, and optional footer Exam/Syllabus mapping. Adapt depth/pacing to `preferred_pace`.
 3. `challenges/01-*.md` to `03-*.md`:
    - Every challenge has complete YAML frontmatter (`id`, `verifier`, `archetype`, `octalysis_drives`, `verify_command` or `rubric_path`, `deliverable_path`).
    - Design an **interleaved `sequence`** in `course.yaml` (e.g., `lesson-01 → challenge-01 → lesson-02 → ...`) so the player practices immediately after learning instead of sitting through 3 straight lessons.

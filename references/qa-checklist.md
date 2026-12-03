@@ -9,6 +9,7 @@
 - [ ] **無殘留佔位符**：全域搜尋 `{{` 與 `}}`，確認所有模板變數皆已替換為本道場真實內容（`.player/*.template` 裡的預期格式說明除外）。
 - [ ] **多工具入口齊全**：根目錄具備 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.cursorrules`、`.windsurfrules`、`.clinerules`、`.github/copilot-instructions.md`，且皆指向 `AGENTS.md` 並重申挑戰模式禁代答鐵律。
 - [ ] **玩家技能同步**：`.agents/skills/` 與 `.claude/skills/` 都包含完整玩家指令（`play`、`pause`、`hint`、`verify`、`next`、`progress`、`skip-to`、`review`、`build-chapter`、`engage-check`），且 `engage-check` 標註 `user-invocable: false`。
+- [ ] **風格 Sub-Rule 獨立鎖定**：目標道場具備 `engine/style-rule.md`（僅複製選定的 1 份 `references/styles/<style>.md`，無其他風格殘留），且通過該檔案底部的「風格純度禁忌（Style Purity Checks）」。
 - [ ] **狀態保護**：`.gitignore` 已忽略 `.player/progress.yaml`、`.player/playbook.md`、`.player/journal.md`，但保留 `!.player/*.template`。
 - [ ] **研究原料紮實**：`_research/` 內 3 份文件（`01-concept-map.md`、`02-common-pitfalls.md`、`03-real-world-scenarios.md`）皆具實質領域深度，非泛泛大綱。
 - [ ] **藍圖與設定同步**：`course.yaml` 中的章節清單、slug、驗收類型與 `BLUEPRINT.md` 完全一致，已建章節標為 `built`，未建章節標為 `planned`。
@@ -17,7 +18,7 @@
 
 ## B. 單章內容與教學法檢查（每鍛造一章必檢）
 
-- [ ] **不灌水深度與反貼皮角色（Anti-Skin）**：每篇 Lesson 講清「Why → 心智模型 → 劇中案例演練 → 角色迷思 `diff` → 30 秒角色微檢測 → 小結」；若非 `zero-fluff` 模式，角色必須實質貫穿開場、中段與課末微檢測，而非只在第一行報幕；考點對應集中收於文末不打斷沉浸感。
+- [ ] **不灌水深度與風格純度**：每篇 Lesson 嚴格遵守 `engine/style-rule.md` 的結構、語氣與禁忌（例如 `story-rpg` 角色必貫穿 3 節點、世界觀貼合學習者背景；`case-study` 無虛構角色；`socratic-mentor` 短回合互動；`zero-fluff` 零廢話）；若為考照課程，考點對應集中收於文末不打斷正文。
 - [ ] **交錯實戰節奏**：`course.yaml` 已宣告本章的 `sequence`，確保玩家在 `lesson-01` 後能盡快遇到實戰 Challenge，而非連聽 3 堂純講義。
 - [ ] **真實踩坑導向**：每章至少 1 題 Challenge 屬於「除錯 / 找碴 / 危機處理」類型，且直接源自 `_research/02-common-pitfalls.md`。
 - [ ] **三階提示完整且防洩題**：每題 Challenge 都內建 Hint 1（方向）、Hint 2（縮小範圍）、Hint 3（檢核框架與線索，**不可把每題完整答案直接條列寫完**），且用 `<details>` 折疊。

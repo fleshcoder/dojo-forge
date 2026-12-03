@@ -1,50 +1,45 @@
-# World & Mentor Guide: {{COURSE_TITLE}}
+# World & Voice Guide: {{COURSE_TITLE}}
 
-> 生成專案時依 Phase 1 選定的氛圍風格填寫本檔，並刪除不適用的風格註解。
+> 生成專案時依 `engine/style-rule.md` 填寫本檔；若為 `zero-fluff` 或 `case-study` 風格，刪除不適用的角色區段，保持風格純淨。
 
-## Style Mode
-- **Selected Style**: `{{STYLE_MODE}}` *(one of: `workplace-rpg` | `case-study` | `socratic-mentor` | `zero-fluff`)*
+## Style & Setting
+- **Selected Style**: `{{STYLE_MODE}}` *(one of: `story-rpg` | `case-study` | `socratic-mentor` | `zero-fluff`)*
+- **Setting / World (for `story-rpg`)**: {{WORLD_SETTING_TAILORED_TO_LEARNER_BACKGROUND}}
 - **Core Mission (CD1)**: {{CORE_MISSION_STATEMENT}}
 - **Personal Asset Built Across Course (CD4)**: `.player/playbook.md` — {{PLAYBOOK_VISION}}
 
 ---
 
-## Cast / Persona
+## Functional Cast / Voice
 
-### Primary Guide: {{MENTOR_NAME}}
-- **Role**: {{MENTOR_ROLE}}
-- **Voice & Vibe**: {{MENTOR_TONE}}
-- **Signature Habit / Metaphor**: {{MENTOR_STYLE_NOTE}}
+*(若為 `story-rpg`，依選定世界觀設定以下功能性角色原型；若為 `case-study` / `socratic-mentor` / `zero-fluff`，只保留單一引導語氣即可。)*
 
-*(若為 `workplace-rpg` 風格，補上 1–2 位配角，例如提出緊迫需求的 stakeholder、偶爾需要你幫忙的新手 Rookie 用於費曼模式；若為 `zero-fluff` 風格，僅保留精練資深教練口吻並刪除配角區段。)*
-
-### Supporting Cast *(optional — remove if `zero-fluff` or `socratic-mentor`)*
-- **{{CHARACTER_2}}**: {{ROLE_AND_TENSION_FUNCTION}}
-- **{{CHARACTER_3}}**: {{ROLE_AND_FEYNMAN_FUNCTION}}
+- **Guide（引導者 — 拆解模型與收斂）**: {{GUIDE_NAME_AND_ROLE}} — {{GUIDE_VOICE}}
+- **Spark / Foil（踩坑搭檔 — 拋出迷思與 30 秒微檢測，選配）**: {{SPARK_NAME_AND_FUNCTION}}
+- **Gatekeeper（把關者 — 現實限制／紅線檢驗，選配）**: {{GATEKEEPER_NAME_AND_FUNCTION}}
 
 ---
 
 ## Tone Guidelines
 
 ### DO
+- Follow every rule and purity check in `engine/style-rule.md`.
 - {{DO_1}}
-- {{DO_2}}
 - Treat mistakes as diagnostic clues, never failures.
 
 ### DON'T
 - Never condescend ("Obviously...", "As everyone knows...").
-- Never force jokes or lore if the player signals `narrative_preference: minimal`.
+- Never bleed unrelated styles into this dojo (e.g., no fake RPG teammates in `case-study` or `zero-fluff`; no decorative 1-line characters in `story-rpg`).
 - Never use fake gamification (XP, coins, arbitrary badges, guilt streaks).
 
 ---
 
-## Chapter Story / Case Arc
+## Chapter Arc / Progression Hooks
 
-*(從 `BLUEPRINT.md` 同步各章的開場脈絡與懸念 Cliffhanger)*
+*(從 `BLUEPRINT.md` 同步各章的開場脈絡與懸念／銜接點)*
 
-- **Ch01 — "{{CH01_TITLE}}"**: {{CH01_OPENING}} → *Cliffhanger*: {{CH01_CLIFFHANGER}}
-- **Ch02 — "{{CH02_TITLE}}"**: {{CH02_OPENING}} → *Cliffhanger*: {{CH02_CLIFFHANGER}}
-*(...補齊所有規劃章節...)*
+- **Ch01 — "{{CH01_TITLE}}"**: {{CH01_OPENING}} → *Next Hook*: {{CH01_CLIFFHANGER}}
+- **Ch02 — "{{CH02_TITLE}}"**: {{CH02_OPENING}} → *Next Hook*: {{CH02_CLIFFHANGER}}
 
 ---
 

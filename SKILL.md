@@ -43,11 +43,11 @@ Phase 5: 品質驗收與交接
 1. **學習目標與使用情境**：學完這個之後，你希望自己能做出什麼、看懂什麼，或解決什麼實際問題？（這會決定八角框架的 CD1 使命感）
 2. **目前起點**：完全零基礎 / 聽過概念想系統化 / 已有實務經驗想補進階盲點？
 3. **資料來源**：你有現成的檔案／筆記／repo／網址想讓我讀，還是由我主動搜集最新資料來規劃？（兩者可併用）
-4. **偏好氛圍**（選一個，或讓我依主題推薦）：
-   - **職場／任務 RPG**（有角色、事件、懸念，像 `learn-docker-and-k8s`）
-   - **真實案例剖析**（以業界經典事件或歷史案例貫穿，帶一點故事感）
-   - **導師蘇格拉底對談**（一對一深度思辨，適合抽象或跨領域知識）
-   - **零廢話純實戰**（拿掉劇情，直攻高密度實戰、檢核與個人作戰手冊）
+4. **偏好氛圍**（選一個，或讓我依主題與你的背景推薦）：
+   - **`story-rpg`（沉浸式劇情 RPG）**：有世界觀、功能性角色與懸念——**絕不預設為職場**，會依你的身份／年齡與主題提議 2～3 個好代入的場景（如職場專案、偵探社、校園專題、魔法／冒險學院、開店模擬），也歡迎你直接指定自己喜歡的背景
+   - **`case-study`（真實案例剖析）**：以真實業界／歷史事件貫穿，零虛構角色，聚焦決策解剖
+   - **`socratic-mentor`（導師蘇格拉底對談）**：一對一短回合深度詰問，先釣直覺再推導模型
+   - **`zero-fluff`（零廢話純實戰）**：零劇情零閒聊，直攻高密度原理、`diff` 對照與實作檢核
 
 > 若使用者已明確說「幫我一條龍搞定」或在第一句話就提供足夠資訊，補齊合理預設後直接進 Phase 2，不必硬問。
 
@@ -55,7 +55,7 @@ Phase 5: 品質驗收與交接
 
 ### Phase 2：資料蒐集與備課萃取
 
-在寫任何一頁課程之前，先讀 [pedagogy-and-octalysis.md](./references/pedagogy-and-octalysis.md)、[verification-and-archetypes.md](./references/verification-and-archetypes.md) 與 [visual-teaching-guide.md](./references/visual-teaching-guide.md)。
+在寫任何一頁課程之前，先讀 [pedagogy-and-octalysis.md](./references/pedagogy-and-octalysis.md)、[verification-and-archetypes.md](./references/verification-and-archetypes.md)、[visual-teaching-guide.md](./references/visual-teaching-guide.md)，並**只讀取 Phase 1 選定的那一篇 Style Sub-Rule**（`references/styles/<selected-style>.md`——不要同時載入其他三種風格，避免風格污染）。
 
 接著依資料來源展開研究：
 - **有使用者提供的資料**：完整閱讀檔案／目錄／程式碼，找出核心概念、隱含假設與實務細節。
@@ -72,7 +72,7 @@ Phase 5: 品質驗收與交接
 
 根據 `_research/` 設計課程總藍圖，寫成 `BLUEPRINT.md`，必須包含：
 
-1. **專案定位與敘事設定**：選擇的風格、角色／導師設定（或純實戰語氣）、學習者學完後會帶走的 **CD4 個人作品／作戰手冊（`.player/playbook.md`）** 具體長什麼樣子。
+1. **專案定位與風格設定**：選定的 `style_mode`（`story-rpg` / `case-study` / `socratic-mentor` / `zero-fluff`）。若為 `story-rpg`，依學習者背景提出 2～3 個世界觀提案（或採用學習者自訂背景）與功能性角色配置；並說明學習者學完後會帶走的 **CD4 個人作品／作戰手冊（`.player/playbook.md`）** 具體長什麼樣子。
 2. **章節路線圖（建議 5–7 章）**：每章列出：
    - 章節標題與核心問題（解決什麼痛點）
    - 2–3 堂 Lessons（概念與底層原理）
@@ -121,9 +121,10 @@ Phase 5: 品質驗收與交接
 ├── .claude/skills/                    # 與 .agents/skills/ 同步，確保 Claude Code 開箱即用
 ├── engine/
 │   ├── rules.md                       # 通用教學／挑戰／陪跑規則＋語言＋5 段復盤＋Playbook 沉澱
+│   ├── style-rule.md                  # ★ 只複製 Phase 1 選中的 1 份 references/styles/<style>.md（鎖定風格防污染）
 │   ├── validation.md                  # 統一驗收協議（script / rubric / socratic + 防放水規則）
 │   ├── engagement.md                  # 隱形投入度偵測策略
-│   ├── world.md                       # 本道場專屬世界觀、角色、語氣與視覺元素
+│   ├── world.md                       # 本道場專屬世界觀、角色／語氣與視覺元素
 │   ├── check_ascii_diagram.py         # 從本 Skill scripts/ 複製的 CJK 寬度 ASCII 圖檢核器
 │   └── (可選) env-check.sh / cleanup.sh  # 僅在有 script 類本機環境需求時建立
 ├── _research/                         # Phase 2 產出的 3 份研究素材

@@ -1,12 +1,18 @@
 # Lesson {{LESSON_NUM}}: {{LESSON_TITLE}}
 
-> **{{OPENING_CHARACTER}}**: "{{OPENING_REAL_TENSION_LINE}}"
+<!--
+Authoring rule: Follow `engine/style-rule.md` strictly for the opening hook,
+walkthrough voice, misconception framing, and 30-second Micro-Check format.
+Do NOT invent RPG characters if style is `case-study`, `socratic-mentor`, or `zero-fluff`.
+-->
+
+{{STYLE_SPECIFIC_OPENING_HOOK}}
 
 ---
 
 ## Why This Matters
 
-{{PROBLEM_IN_WORLD_CONTEXT_NOT_TEXTBOOK_PROSE}}
+{{PROBLEM_BEFORE_THIS_CONCEPT_EXISTS}}
 
 ---
 
@@ -22,28 +28,28 @@
 
 ---
 
-## On the Job (In-World Walkthrough)
+## Walkthrough / In Action
 
-{{CONCRETE_WALKTHROUGH_USING_OUR_DOJO_CAST_AND_SCENARIO_NO_GENERIC_COMPANY_A}}
+{{STYLE_SPECIFIC_WALKTHROUGH_OR_CASE_OR_EXAMPLE}}
 
 ---
 
-## Pitfall Collision (Character-Driven Misconception)
+## Common Pitfall (`diff`)
 
-> **{{MISCONCEPTION_CHARACTER}}**: "{{REALISTIC_BEGINNER_MISTAKE_SAID_BY_CHARACTER}}"
+{{STYLE_SPECIFIC_MISCONCEPTION_TRIGGER}}
 
 ```diff
 - {{WRONG_ASSUMPTION_OR_BROKEN_PATTERN}}
 + {{CORRECT_MENTAL_MODEL_OR_FIX}}
 ```
 
-**{{MENTOR_NAME}}'s breakdown:** {{WHY_THAT_FAILS_AND_WHAT_TO_DO_INSTEAD}}
+{{CONCISE_ROOT_CAUSE_EXPLANATION}}
 
 ---
 
-## 30-Second Micro-Check (In-Character Quick Check)
+## 30-Second Micro-Check
 
-> **{{CHECK_CHARACTER}}**: "{{ONE_SHORT_IN_WORLD_PREDICTION_OR_PUSHBACK_QUESTION_NO_EXAM_TONE}}"
+{{STYLE_SPECIFIC_MICRO_CHECK_PROMPT}}
 
 *(Engine rule: wait for the player's 1–2 sentence reply, confirm or patch in 2 sentences, then advance.)*
 
@@ -55,6 +61,6 @@
 - {{TAKEAWAY_2}}
 - {{TAKEAWAY_3}}
 
-> **Optional Exam / Practical Mapping:** {{KEEP_SYLLABUS_OR_EXAM_NOTES_HERE_SO_MAIN_BODY_STAYS_IMMERSIVE}}
+> **Optional Exam / Practical Mapping:** {{KEEP_SYLLABUS_NOTES_HERE_SO_MAIN_BODY_STAYS_PURE}}
 
 **Next:** [{{NEXT_ITEM_TITLE}}]({{NEXT_ITEM_LINK}})

@@ -3,7 +3,7 @@ course:
   title: "{{COURSE_TITLE}}"
   slug: "{{COURSE_SLUG}}"
   domain_type: "{{technical | knowledge | hybrid}}"
-  style_mode: "{{workplace-rpg | case-study | socratic-mentor | zero-fluff}}"
+  style_mode: "{{story-rpg | case-study | socratic-mentor | zero-fluff}}"
   verifiers_used: [script, rubric, socratic]
   requires_local_env: false
   keep_english_terms:

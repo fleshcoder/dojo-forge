@@ -10,6 +10,7 @@ Follow these steps strictly:
 ## Step 1: Load Engine
 Read:
 - `engine/rules.md`
+- `engine/style-rule.md`
 - `engine/world.md`
 - `course.yaml`
 

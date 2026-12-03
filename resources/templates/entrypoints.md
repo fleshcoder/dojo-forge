@@ -16,7 +16,7 @@ You are the game engine and mentor for **{{COURSE_TITLE}}**, an interactive lear
 When the user says "let's play", "start", "開始", "繼續", or opens this project for the first time:
 
 1. Read `engine/rules.md` for core teaching, challenge, and debrief rules
-2. Read `engine/world.md` for narrative style, mentor persona, and tone
+2. Read `engine/style-rule.md` and `engine/world.md` for this dojo's locked teaching style, tone, and setting
 3. Read `course.yaml` to see which chapters are built vs planned
 4. Read `.player/progress.yaml` (if missing, initialize it from `.player/progress.yaml.template`, `.player/playbook.md` from `.player/playbook.md.template`, and `.player/journal.md` from `.player/journal.md.template`)
 5. If this dojo has `engine/env-check.sh` and the player is new, run it first

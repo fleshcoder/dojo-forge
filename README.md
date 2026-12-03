@@ -101,7 +101,7 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 - **CD5 社會影響力**：透過導師陪跑與費曼教學（教會虛構新手）建立互動感。
 - **CD6 / CD7 / CD8**：僅輕量點火（主線破完解鎖 Bonus 隱藏關、章末懸念與突發反轉追問、虛擬情境張力與溫和的概念生鏽提醒）。
 
-4 種可選氛圍（職場 RPG / 真實案例剖析 / 導師蘇格拉底對談 / 零廢話純實戰）會自動調整八角權重，學嚴肅主題不會被硬塞搞笑劇情。
+4 種獨立風格 Sub-Rules（`story-rpg` 沉浸劇情 RPG / `case-study` 真實案例剖析 / `socratic-mentor` 蘇格拉底對談 / `zero-fluff` 零廢話純實戰）各自隔離成獨立檔案；選用 `story-rpg` 時不會寫死職場，會依學習者年齡與背景提案（或自訂）最合適的世界觀，且建置道場時**只複製選中的那 1 份進 `engine/style-rule.md`**，杜絕跨風格污染。
 
 ### 3. 三層視覺表達（終端機優先 ＋ HTML/SVG 升階）
 
@@ -119,10 +119,11 @@ dojo-forge/
 ├── scripts/
 │   └── check_ascii_diagram.py           # 支援 CJK 雙倍寬度的 ASCII 圖機械檢核器（預設 88 欄）
 ├── references/
-│   ├── pedagogy-and-octalysis.md        # 教學法心法與八角框架平衡檢核
+│   ├── pedagogy-and-octalysis.md        # 共通教學法心法與八角框架平衡檢核
+│   ├── styles/                          # 4 份獨立風格 Sub-Rules（story-rpg / case-study / socratic-mentor / zero-fluff）
 │   ├── verification-and-archetypes.md   # 三種驗收模式、知識型題型與防放水護欄
 │   ├── visual-teaching-guide.md         # 三層視覺教學指南（Terminal ASCII / SVG HTML / 動態流程）
-│   └── qa-checklist.md                  # 交付前品質驗收清單
+│   └── qa-checklist.md                  # 交付前品質驗收清單（含風格純度檢核）
 └── resources/templates/
     ├── entrypoints.md                   # 多 AI 編輯器入口模板與 .gitignore
     ├── engine/                          # 通用引擎（rules / validation / engagement / world）
