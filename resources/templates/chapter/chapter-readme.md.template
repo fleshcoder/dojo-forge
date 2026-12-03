@@ -1,0 +1,54 @@
+# Chapter {{CH_NUM}}: "{{CHAPTER_TITLE}}"
+
+```text
+{{OPTIONAL_ASCII_SCENE_OR_DIAGRAM}}
+```
+
+## The Situation (CD1 / Stakes)
+
+{{CHAPTER_STORY_OR_CASE_OPENING}}
+
+---
+
+## What You'll Master (CD2)
+
+- {{LEARNING_OUTCOME_1}}
+- {{LEARNING_OUTCOME_2}}
+- {{LEARNING_OUTCOME_3}}
+
+**Playbook Asset You'll Add (CD4):** {{PLAYBOOK_ADDITION_FOR_THIS_CHAPTER}}
+
+---
+
+## Lessons
+
+| # | Lesson | Core Mental Model |
+|---|--------|-------------------|
+| 01 | [{{LESSON_01_TITLE}}](lessons/01-{{LESSON_01_SLUG}}.md) | {{LESSON_01_SUMMARY}} |
+| 02 | [{{LESSON_02_TITLE}}](lessons/02-{{LESSON_02_SLUG}}.md) | {{LESSON_02_SUMMARY}} |
+| 03 | [{{LESSON_03_TITLE}}](lessons/03-{{LESSON_03_SLUG}}.md) | {{LESSON_03_SUMMARY}} |
+
+## Challenges
+
+| # | Challenge | Archetype | Verifier | Goal |
+|---|-----------|-----------|----------|------|
+| 01 | [{{CHALLENGE_01_TITLE}}](challenges/01-{{CHALLENGE_01_SLUG}}.md) | `{{ARCHETYPE_01}}` | `{{VERIFIER_01}}` | {{CHALLENGE_01_GOAL}} |
+| 02 | [{{CHALLENGE_02_TITLE}}](challenges/02-{{CHALLENGE_02_SLUG}}.md) | `{{ARCHETYPE_02}}` | `{{VERIFIER_02}}` | {{CHALLENGE_02_GOAL}} |
+| 03 | [{{CHALLENGE_03_TITLE}}](challenges/03-{{CHALLENGE_03_SLUG}}.md) | `{{ARCHETYPE_03}}` | `{{VERIFIER_03}}` | {{CHALLENGE_03_GOAL}} |
+
+*(Optional CD6 Bonus Challenge: unlock after clearing core challenges)*
+
+---
+
+## Post-Chapter Cliffhanger (CD7)
+
+{{CLIFFHANGER_TO_NEXT_CHAPTER}}
+
+---
+
+## Key Terms Reference
+
+| Term | Crisp One-Line Definition |
+|------|---------------------------|
+| **{{TERM_1}}** | {{DEF_1}} |
+| **{{TERM_2}}** | {{DEF_2}} |

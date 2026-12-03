@@ -1,0 +1,128 @@
+# Dojo Forge
+
+把任何想學的主題或現有資料（關鍵字、書籍、PDF、筆記、程式碼庫），鍛造成一個獨立、可玩、跨 AI 編輯器通用的互動式學習專案（Dojo）。
+
+沒有網頁、沒有影片。打開你的 AI 編輯器，輸入 `/play`，在真實環境裡邊拆解問題邊學。
+
+> 靈感源自 [`ericboy0224/learn-docker-and-k8s`](https://github.com/ericboy0224/learn-docker-and-k8s) 的「Prompt 即遊戲引擎」架構，並將其抽象為跨領域的通用 Skill，融入周郁凱八角框架（Octalysis）白帽動機設計與非程式知識驗收機制。
+
+---
+
+## 它跟直接問 AI「教我 XX」差在哪？
+
+| 直接問 AI | 用 Dojo Forge 鍛造的學習專案 |
+|---|---|
+| 被動閱讀長篇講義，隔天忘光 | 雙模式鎖定：教學模式示範原理，挑戰模式禁止代答，只給 3 階漸進提示 |
+| AI 容易太客氣，隨便說你答對了 | 統一驗收引擎：程式題跑自動化測試，知識題跑「二元規準＋引文舉證＋紅旗清單」 |
+| 一次生完容易灌水、跟不上你的進度 | 先建骨架與藍圖，再逐章鍛造；生下一章時會讀取你的弱點與筆記動態調整 |
+| 學完只剩一段聊天紀錄 | 每過一關把判斷法則寫進個人作戰手冊（`.player/playbook.md`），帶走自己的資產 |
+
+---
+
+## 安裝方式
+
+### 方式一：透過 `skills` CLI 安裝（推薦）
+
+```bash
+npx skills add <your-github-username>/dojo-forge
+```
+
+### 方式二：手動安裝到本機全域 Skills
+
+依你使用的 AI 工具選擇對應目錄：
+
+```bash
+# Antigravity / 通用 .agents 標準
+git clone https://github.com/<your-github-username>/dojo-forge.git ~/.agents/skills/dojo-forge
+
+# Claude Code
+git clone https://github.com/<your-github-username>/dojo-forge.git ~/.claude/skills/dojo-forge
+```
+
+---
+
+## 怎麼使用
+
+安裝完成後，在任何工作區打開 AI 編輯器，直接說：
+
+- 「我想學 SQL 效能調校，幫我用 dojo-forge 建一個學習專案」
+- 「我這裡有一份財報分析筆記（或 PDF／repo），幫我用 dojo-forge 做成互動練習道場」
+
+`dojo-forge` 會採「AI 主導提案＋兩個輕量確認節點」的節奏運行（如果想省事，直接說「一條龍幫我建好」也會依推薦預設自動跑完）：
+
+```text
+Phase 1: 起點對焦 [確認 1]    只問只有你知道的事：學習目標、目前起點、偏好風格（不考你領域知識）
+    ↓
+Phase 2: 主動研究萃取         查資料或讀你給的檔案 → 產出概念依賴圖、常見誤區、真實情境庫（_research/）
+    ↓
+Phase 3: 藍圖與檢核 [確認 2]  提出完整路線圖與八角動機配置（BLUEPRINT.md），拍板後才動工
+    ↓
+Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 9 個玩家指令，先建好第 1 章可馬上開玩
+    ↓
+Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防資源衝突、煙霧測試）後交付
+```
+
+### 鍛造出來的專案怎麼玩？
+
+打開生成的專案資料夾（支援 Antigravity、Claude Code、Cursor、Windsurf、Cline、Gemini CLI、GitHub Copilot），直接輸入指令或用自然語言對話：
+
+- `/play` — 開始或繼續（回鍋玩家會獲得 1 分鐘可選暖身複習）
+- `/hint` — 3 階漸進提示（方向 → 縮小範圍 → 臨門一腳），連卡 3 次提供 Guided Mode 陪跑
+- `/verify` — 依題目設定自動跑 `script`、`rubric` 或 `socratic` 驗收
+- `/next` — 推進下一課、下一題或下一章
+- `/progress` — 查看能力樹解鎖進度、個人 Playbook 累積量與待複習概念
+- `/skip-to <N>` — 老手跳章（需通過被跳過章節的情境測驗 ≥ 80%）
+- `/review` — 間隔複習抽考，補回快生鏽的概念
+- `/build-chapter <N>` — 依藍圖、你的卡關紀錄（`weak_spots`）與 Playbook 動態鍛造下一章
+
+---
+
+## 核心設計亮點
+
+### 1. 程式與非程式知識，共用同一套實戰驗收（`/verify`）
+
+非程式領域不靠無聊的選擇題充數，而是依題目本質選擇三種驗收模式（可在同一門課混搭）：
+
+- **`script`（自動化執行）**：適合程式、SQL、Git、Linux、DevOps。每題獨立驗證腳本，避免多題互撞資源或 port，失敗輸出禁止洩漏答案。
+- **`rubric`（產出物與案例找碴）**：適合財報、系統設計、PRD、合約、寫作、Code Review。AI 讀取隱藏規準檔，強制執行**二元可觀測條件**、**引文舉證（判 PASS 必須引述玩家原句）**與**紅旗清單**，防止 AI 討好放水。
+- **`socratic`（費曼壓力追問與情境取捨）**：適合面試、談判、管理、歷史、抽象理論。AI 依預設邊界反例追問 2–3 輪，確認玩家不是只會背名詞。
+
+選擇題只放在兩個對的位置：`/skip-to` 跳級門檻，以及 `/review` 間隔複習快問卡。
+
+### 2. 周郁凱八角框架（Octalysis）白帽優先設計
+
+這套系統拒絕「無意義 XP、虛擬金幣、斷簽扣分」這類淺層遊戲化，而是把重心放在能讓人長期自發學習的白帽與右腦動機：
+
+- **CD1 重大使命**：開局綁定真實想解決的問題，不背脫節定義。
+- **CD2 發展與成就**：每題有真實克服感與清楚的能力樹解鎖。
+- **CD3 創造力與回饋**：每章保留開放解題空間，或讓玩家帶入自身真實案例（Bring Your Own Case）。
+- **CD4 所有權與擁有感**：每過一關把心得沉澱到 `.player/playbook.md`，學完帶走一份能上戰場的個人手冊。
+- **CD5 社會影響力**：透過導師陪跑與費曼教學（教會虛構新手）建立互動感。
+- **CD6 / CD7 / CD8**：僅輕量點火（主線破完解鎖 Bonus 隱藏關、章末懸念與突發反轉追問、虛擬情境張力與溫和的概念生鏽提醒）。
+
+4 種可選氛圍（職場 RPG / 真實案例剖析 / 導師蘇格拉底對談 / 零廢話純實戰）會自動調整八角權重，學嚴肅主題不會被硬塞搞笑劇情。
+
+---
+
+## 專案結構
+
+```text
+dojo-forge/
+├── SKILL.md                             # 主控制流程（5 階段 + 逐章鍛造模式）
+├── references/
+│   ├── pedagogy-and-octalysis.md        # 教學法心法與八角框架平衡檢核
+│   ├── verification-and-archetypes.md   # 三種驗收模式、知識型題型與防放水護欄
+│   └── qa-checklist.md                  # 交付前品質驗收清單
+└── resources/templates/
+    ├── entrypoints.md                   # 多 AI 編輯器入口模板與 .gitignore
+    ├── engine/                          # 通用引擎（rules / validation / engagement / world）
+    ├── player-skills/                   # 生成專案內建的 9 個玩家指令模板
+    ├── chapter/                         # 章節、課程、挑戰、隱藏 rubric、quiz 模板
+    └── state/                           # course.yaml、progress.yaml、playbook.md 模板
+```
+
+---
+
+## License
+
+MIT

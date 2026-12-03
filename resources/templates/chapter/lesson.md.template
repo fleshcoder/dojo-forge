@@ -1,0 +1,42 @@
+# Lesson {{LESSON_NUM}}: {{LESSON_TITLE}}
+
+*{{MENTOR_OPENING_LINE}}*
+
+---
+
+## Why This Matters
+
+{{PROBLEM_BEFORE_THIS_CONCEPT_EXISTS}}
+
+---
+
+## The Mental Model
+
+{{CORE_EXPLANATION_AND_ANALOGY}}
+
+```text
+{{ASCII_DIAGRAM_SHOWING_MECHANISM}}
+```
+
+---
+
+## See It in Action
+
+{{CONCRETE_EXAMPLE_COMMAND_OR_REAL_CASE_WALKTHROUGH}}
+
+---
+
+## Common Misconception (Pitfall Alert)
+
+- **What beginners assume:** {{WRONG_ASSUMPTION}}
+- **What actually happens:** {{REALITY_AND_WHY}}
+
+---
+
+## Quick Recap
+
+- {{TAKEAWAY_1}}
+- {{TAKEAWAY_2}}
+- {{TAKEAWAY_3}}
+
+**Next:** [{{NEXT_ITEM_TITLE}}]({{NEXT_ITEM_LINK}})

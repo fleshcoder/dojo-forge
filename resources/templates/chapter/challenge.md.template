@@ -1,0 +1,76 @@
+---
+id: ch{{CH_NUM}}-{{CHALLENGE_NUM}}
+title: "{{CHALLENGE_TITLE}}"
+verifier: "{{script | rubric | socratic | script+rubric | rubric+socratic}}"
+archetype: "{{build | debug | spot-the-flaw | artifact | feynman-defense | tradeoff-arena}}"
+octalysis_drives: [CD2, CD3]
+verify_command: "{{OPTIONAL_FOR_SCRIPT_MODE_e.g._bash_curriculum/ch01-.../challenges/verify-01.sh}}"
+rubric_path: "{{OPTIONAL_FOR_RUBRIC_OR_SOCRATIC_e.g._curriculum/ch01-.../challenges/rubrics/01-rubric.md}}"
+deliverable_path: "{{OPTIONAL_e.g._workspace/ch01/01-analysis.md_or_chat}}"
+has_twist: false
+---
+
+# Challenge {{CHALLENGE_NUM}}: {{CHALLENGE_TITLE}}
+
+*{{MENTOR_BRIEFING}}*
+
+---
+
+## The Situation
+
+{{BROKEN_STATE_CASE_MATERIAL_OR_SCENARIO}}
+
+---
+
+## Setup *(remove if no local setup needed)*
+
+{{SETUP_INSTRUCTIONS_OR_STARTING_FILES}}
+
+---
+
+## Your Mission & Requirements
+
+{{CLEAR_REQUIREMENT_BASED_GOALS_NO_STEP_BY_STEP}}
+
+- Requirement 1: {{REQ_1}}
+- Requirement 2: {{REQ_2}}
+- Requirement 3: {{REQ_3}}
+
+*(If CD3 Bring Your Own Case applies: explain how the player may substitute their own real-world case here.)*
+
+**Where to submit:** {{DELIVERABLE_INSTRUCTION}} → then run `/verify`.
+
+---
+
+## Hints
+
+<details>
+<summary>Hint 1 — Direction</summary>
+
+{{HINT_1_CONCEPTUAL_DIRECTION}}
+
+</details>
+
+<details>
+<summary>Hint 2 — Narrow Down</summary>
+
+{{HINT_2_SPECIFIC_AREA_OR_CLUE}}
+
+</details>
+
+<details>
+<summary>Hint 3 — Near-Answer</summary>
+
+{{HINT_3_TECHNIQUE_WITHOUT_GIVING_FINAL_ANSWER}}
+
+</details>
+
+---
+
+## Post-Challenge Debrief Notes *(for AI engine after PASS)*
+
+- **What you did:** {{DEBRIEF_WHAT}}
+- **Why it works:** {{DEBRIEF_WHY}}
+- **Real-world connection:** {{DEBRIEF_REALWORLD}}
+- **Stress / Interview angle:** {{DEBRIEF_INTERVIEW}}
+- **Suggested Playbook Capture (CD4):** {{SUGGESTED_PLAYBOOK_BULLET}}

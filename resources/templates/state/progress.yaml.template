@@ -1,0 +1,47 @@
+# {{COURSE_TITLE}} — Player Progress
+# Managed by the AI dojo engine. You may inspect or edit it anytime.
+
+player:
+  started_at:
+  language: auto
+  preferred_pace: normal            # slow | normal | fast
+  narrative_preference: default     # default | minimal
+  current_chapter: ch01-{{CH01_SLUG}}
+  current_item:                     # e.g., lesson-01 or challenge-01
+  environment: {}                   # populated if engine/env-check.sh exists
+
+# Tracks recurring blockers so /hint, /review, and /build-chapter adapt to you
+weak_spots: []
+# Example:
+# - concept: "cash-flow-vs-profit"
+#   chapter: ch01
+#   notes: "Initially confused revenue growth with operating cash flow"
+
+# Spaced-repetition queue populated after chapter completion
+review_queue: []
+# Example:
+# - card_id: "ch01-1"
+#   concept: "operating-cash-flow"
+#   interval_days: 3
+#   next_review_at: "2026-12-06"
+
+chapters:
+  ch01-{{CH01_SLUG}}:
+    status: not-started             # not-started | in-progress | completed | skipped
+    lessons: []
+    challenges: []
+    bonus_completed: false
+    skip_quiz_passed:
+    quiz_score:
+    current_hint_level: 0
+    completed_at:
+  ch02-{{CH02_SLUG}}:
+    status: not-started
+    lessons: []
+    challenges: []
+    bonus_completed: false
+    skip_quiz_passed:
+    quiz_score:
+    current_hint_level: 0
+    completed_at:
+  # ...mirror every chapter in course.yaml...

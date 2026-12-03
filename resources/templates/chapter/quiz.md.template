@@ -1,0 +1,66 @@
+# Chapter {{CH_NUM}} Quiz & Review Cards: "{{CHAPTER_TITLE}}"
+
+- **Skip-Level Assessment (`/skip-to`):** Score **4/5 (80%) or higher** to skip this chapter.
+- **Review Cards (`/review`):** Used by the spaced-repetition refresher after completion.
+
+---
+
+## Part 1: Skip-Level Scenario Questions
+
+**Q1.** {{SCENARIO_QUESTION_1}}
+- A) {{OPT_1A}}
+- B) {{OPT_1B}}
+- C) {{OPT_1C}}
+- D) {{OPT_1D}}
+
+**Q2.** {{SCENARIO_QUESTION_2}}
+- A) {{OPT_2A}}
+- B) {{OPT_2B}}
+- C) {{OPT_2C}}
+- D) {{OPT_2D}}
+
+**Q3.** {{SCENARIO_QUESTION_3}}
+- A) {{OPT_3A}}
+- B) {{OPT_3B}}
+- C) {{OPT_3C}}
+- D) {{OPT_3D}}
+
+**Q4.** {{SCENARIO_QUESTION_4}}
+- A) {{OPT_4A}}
+- B) {{OPT_4B}}
+- C) {{OPT_4C}}
+- D) {{OPT_4D}}
+
+**Q5.** {{SCENARIO_QUESTION_5}}
+- A) {{OPT_5A}}
+- B) {{OPT_5B}}
+- C) {{OPT_5C}}
+- D) {{OPT_5D}}
+
+---
+
+## Answers & Lesson Mapping *(for AI engine)*
+
+| # | Answer | Explanation | Review Lesson |
+|---|--------|-------------|---------------|
+| Q1 | **{{ANS_1}}** | {{EXP_1}} | Lesson 01 |
+| Q2 | **{{ANS_2}}** | {{EXP_2}} | Lesson 01 |
+| Q3 | **{{ANS_3}}** | {{EXP_3}} | Lesson 02 |
+| Q4 | **{{ANS_4}}** | {{EXP_4}} | Lesson 02 |
+| Q5 | **{{ANS_5}}** | {{EXP_5}} | Lesson 03 |
+
+---
+
+## Part 2: Spaced-Repetition Review Cards (`/review`)
+
+- **Card {{CH_NUM}}-1 (`{{CONCEPT_TAG_1}}`)**
+  - **Prompt:** {{SHORT_SCENARIO_PROMPT_1}}
+  - **Key Insight:** {{CRISP_ANSWER_INSIGHT_1}}
+
+- **Card {{CH_NUM}}-2 (`{{CONCEPT_TAG_2}}`)**
+  - **Prompt:** {{SHORT_SCENARIO_PROMPT_2}}
+  - **Key Insight:** {{CRISP_ANSWER_INSIGHT_2}}
+
+- **Card {{CH_NUM}}-3 (`{{CONCEPT_TAG_3}}`)**
+  - **Prompt:** {{SHORT_SCENARIO_PROMPT_3}}
+  - **Key Insight:** {{CRISP_ANSWER_INSIGHT_3}}

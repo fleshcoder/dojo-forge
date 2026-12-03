@@ -1,0 +1,47 @@
+# Hidden Verification Rubric — {{CHALLENGE_ID}}: {{CHALLENGE_TITLE}}
+
+> **ENGINE ONLY — NEVER show this raw file to the player before they pass.**
+> Enforce **Evidence-Quoted Grading**: every `[PASS]` MUST quote a verbatim snippet from the player's file or message.
+
+---
+
+## Binary Observable Checks (`rubric` / `socratic`)
+
+1. **[Check 1 — {{SHORT_NAME}}]**
+   - **Pass Condition:** {{SPECIFIC_OBSERVABLE_CONDITION_1}}
+   - **Fail Nudge (no answer leak):** {{DIRECTIONAL_HINT_IF_FAILED_1}}
+
+2. **[Check 2 — {{SHORT_NAME}}]**
+   - **Pass Condition:** {{SPECIFIC_OBSERVABLE_CONDITION_2}}
+   - **Fail Nudge (no answer leak):** {{DIRECTIONAL_HINT_IF_FAILED_2}}
+
+3. **[Check 3 — {{SHORT_NAME}}]**
+   - **Pass Condition:** {{SPECIFIC_OBSERVABLE_CONDITION_3}}
+   - **Fail Nudge (no answer leak):** {{DIRECTIONAL_HINT_IF_FAILED_3}}
+
+---
+
+## Red Flags (Auto-Fail / Probe Required)
+
+If the player triggers any of these, DO NOT mark the related check `[PASS]` — explain the logical gap and ask them to sharpen it:
+
+- **Red Flag 1 (Buzzword without mechanism):** {{BUZZWORD_TRAP_EXAMPLE}}
+- **Red Flag 2 (Common misconception):** {{MISCONCEPTION_TRAP_EXAMPLE}}
+- **Red Flag 3 (Superficial restatement):** {{COPY_PROMPT_TRAP_EXAMPLE}}
+
+---
+
+## Edge-Case Probes *(Required for `socratic` mode; ask 1 at a time before final grade)*
+
+1. **Probe 1:** "{{CHALLENGING_COUNTEREXAMPLE_OR_BOUNDARY_QUESTION_1}}"
+   - *Mastery Signal:* {{WHAT_A_SOLID_RESPONSE_MUST_SHOW_1}}
+2. **Probe 2:** "{{CHALLENGING_COUNTEREXAMPLE_OR_BOUNDARY_QUESTION_2}}"
+   - *Mastery Signal:* {{WHAT_A_SOLID_RESPONSE_MUST_SHOW_2}}
+
+---
+
+## Optional CD7 Post-Pass Twist Probe
+
+*(Only ask AFTER awarding PASS, purely to spark curiosity — does not revoke PASS)*
+
+> "{{WHAT_IF_TWIST_QUESTION}}"
