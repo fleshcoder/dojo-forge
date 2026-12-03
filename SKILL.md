@@ -109,6 +109,7 @@ Phase 5: 品質驗收與交接
 ├── .github/copilot-instructions.md    # GitHub Copilot 入口
 ├── .agents/skills/                    # 玩家指令 Skills（Antigravity 與標準格式）
 │   ├── play/SKILL.md
+│   ├── pause/SKILL.md                 # 暫停存檔／跨 Session 精準斷點交接
 │   ├── hint/SKILL.md
 │   ├── verify/SKILL.md
 │   ├── next/SKILL.md

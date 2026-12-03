@@ -22,4 +22,4 @@ Read `.player/progress.yaml`, `course.yaml`, and `engine/rules.md`.
    - **Final chapter completed**: Deliver the graduation recap, highlight the finished `.player/playbook.md`, and suggest real-world ways to apply what they built.
 
 ## Step 3: Update Progress
-Update `.player/progress.yaml` to reflect the newly active lesson or challenge.
+Update `.player/progress.yaml` to reflect the newly active lesson or challenge, and reset `checkpoint` to point to the start of this new item (clearing previous `socratic_probes_done`, `partial_verify_*`, and `open_question`).

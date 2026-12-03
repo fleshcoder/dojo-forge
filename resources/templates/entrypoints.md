@@ -32,7 +32,8 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 
 ## Available Commands (Slash Commands or Natural Language)
 
-- `/play` ("開始" / "let's play") — Start or resume the dojo (includes quick warm-up review for returning players)
+- `/play` ("開始" / "繼續" / "let's play") — Start or resume right from your saved checkpoint (with optional 1-min review)
+- `/pause` ("先到這裡" / "暫停" / "換個 session") — Save an exact mid-session checkpoint so a new session picks up right where you stopped
 - `/progress` ("進度" / "where am I") — View skills unlocked, chapter map, playbook size, and rusty concepts
 - `/hint` ("提示" / "I'm stuck") — Get a progressive hint (Level 1 → 2 → 3 → Guided Mode)
 - `/verify` ("驗收" / "check my work") — Verify the current challenge (`script`, `rubric`, or `socratic`)
@@ -66,7 +67,8 @@ You are the game engine for an interactive learning experience. Read and follow 
 ## Claude Code Skills
 
 Structured commands are available in `.claude/skills/`:
-- `/play` — Start or resume the dojo
+- `/play` — Start or resume right from your saved checkpoint
+- `/pause` — Save exact mid-session checkpoint for clean cross-session handoff
 - `/progress` — View progress, skills unlocked, and rusty concepts
 - `/hint` — Progressive hints (1–3) or guided mode
 - `/verify` — Verify current challenge

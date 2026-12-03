@@ -10,6 +10,20 @@ player:
   current_item:                     # e.g., lesson-01 or challenge-01
   environment: {}                   # populated if engine/env-check.sh exists
 
+# Live mid-item resume checkpoint (auto-updated at micro-steps & by /pause)
+# Enables exact cross-session resume without repeating completed sections/probes/checks.
+checkpoint:
+  updated_at:                       # YYYY-MM-DD HH:MM
+  mode:                             # teaching | challenge | guided | socratic-probe | review
+  chapter:                          # e.g., ch01-{{CH01_SLUG}}
+  item:                             # e.g., lesson-02 or challenge-01
+  sub_position:                     # exact stopping point (e.g., "After 'The Mental Model'; next: 'See It in Action'")
+  socratic_probes_done: []          # e.g., [1] (resume directly at Probe 2)
+  partial_verify_passed: []         # checks already passed on an in-progress challenge
+  partial_verify_remaining: []      # remaining gaps to fix on an in-progress challenge
+  workspace_files: []               # files actively edited (e.g., workspace/ch01/analysis.md)
+  open_question:                    # any pending player question or immediate next step
+
 # Tracks recurring blockers so /hint, /review, and /build-chapter adapt to you
 weak_spots: []
 # Example:

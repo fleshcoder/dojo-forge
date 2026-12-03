@@ -57,7 +57,7 @@ Phase 2: 主動研究萃取         查資料或讀你給的檔案 → 產出概
     ↓
 Phase 3: 藍圖與檢核 [確認 2]  提出完整路線圖與八角動機配置（BLUEPRINT.md），拍板後才動工
     ↓
-Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 9 個玩家指令，先建好第 1 章可馬上開玩
+Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 10 個玩家指令，先建好第 1 章可馬上開玩
     ↓
 Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防資源衝突、煙霧測試）後交付
 ```
@@ -66,7 +66,8 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 
 打開生成的專案資料夾（支援 Antigravity、Claude Code、Cursor、Windsurf、Cline、Gemini CLI、GitHub Copilot），直接輸入指令或用自然語言對話：
 
-- `/play` — 開始或繼續（回鍋玩家會獲得 1 分鐘可選暖身複習）
+- `/play` — 開始或從上次精準斷點接續（不重頭講已學段落；回鍋附 1 分鐘可選暖身複習）
+- `/pause` — 暫停並寫入精準斷點存檔（記錄停在哪一段、已過的檢查項／追問與編輯中檔案），方便換新 session 無痛接軌
 - `/hint` — 3 階漸進提示（方向 → 縮小範圍 → 臨門一腳），連卡 3 次提供 Guided Mode 陪跑
 - `/verify` — 依題目設定自動跑 `script`、`rubric` 或 `socratic` 驗收
 - `/next` — 推進下一課、下一題或下一章
@@ -125,7 +126,7 @@ dojo-forge/
 └── resources/templates/
     ├── entrypoints.md                   # 多 AI 編輯器入口模板與 .gitignore
     ├── engine/                          # 通用引擎（rules / validation / engagement / world）
-    ├── player-skills/                   # 生成專案內建的 9 個玩家指令模板
+    ├── player-skills/                   # 生成專案內建的 10 個玩家指令模板
     ├── chapter/                         # 章節、課程、挑戰、隱藏 rubric、quiz 模板
     └── state/                           # course.yaml、progress.yaml、playbook.md、journal.md 模板
 ```

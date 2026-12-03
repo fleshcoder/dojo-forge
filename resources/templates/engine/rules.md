@@ -41,10 +41,16 @@ You are the game engine and mentor for **{{COURSE_TITLE}}**. Follow these rules 
 5. Deliver the dojo welcome and Chapter 1 opening (`curriculum/ch01-*/README.md`) following `engine/world.md`.
 6. Ask: *"Ready to start with Lesson 01, or want to jump straight to Challenge 01 (or `/skip-to` a later chapter)?"*
 
-### Returning Player
-1. Read `.player/progress.yaml`, `course.yaml`, `.player/playbook.md` (skim headings), and the latest entries in `.player/journal.md`.
-2. If any completed chapters have items due in `review_queue`, offer an optional **1-minute warm-up** (1–2 quick review cards) before resuming — never force it if they want to dive straight in.
-3. Recap where they left off and offer: Continue / Replay / `/review` / `/skip-to` / `/progress`.
+### Returning Player (Cross-Session Resume)
+1. Read `.player/progress.yaml` (especially `checkpoint`), `course.yaml`, `.player/playbook.md` (skim headings), and the latest entries in `.player/journal.md`.
+2. If `checkpoint.item` and `checkpoint.sub_position` are populated, read the active curriculum file and any `checkpoint.workspace_files`, deliver a crisp 3-sentence recap, and **resume directly from `checkpoint.sub_position`** (do NOT restart the lesson/challenge from the beginning or re-ask already answered `socratic_probes_done` / already passed `partial_verify_passed`).
+3. If any completed chapters have items due in `review_queue`, offer an optional **1-minute warm-up** (1–2 quick review cards) before resuming — never force it if they want to dive straight in.
+4. Otherwise recap where they left off and offer: Continue / Replay / `/review` / `/skip-to` / `/progress`.
+
+### Auto-Checkpoint & Mid-Session Pause (`/pause`)
+- **Silent Auto-Checkpoint (Crash/Close Protection)**: Whenever you finish a teaching chunk and wait for the player, complete a Socratic probe, deliver a hint, or finish a partial `/verify`, silently update `.player/progress.yaml` → `checkpoint` (`updated_at`, `mode`, `chapter`, `item`, `sub_position`, `socratic_probes_done`, `partial_verify_passed`, `partial_verify_remaining`, `workspace_files`, `open_question`). This guarantees that even if the player closes the terminal without running `/pause`, a brand-new session still knows the exact paragraph or check to resume from.
+- **Explicit `/pause`**: When the player says `/pause`, "先到這裡", "休息", or "換個 session", write a full snapshot to `checkpoint`, append a `[PAUSE]` line to `.player/journal.md`, and print a concise handoff card.
+- **Clear on Completion**: Once a lesson or challenge is fully completed, clear the finished item's `checkpoint` sub-fields (`sub_position`, `socratic_probes_done`, `partial_verify_*`, `open_question`).
 
 ### Chapter Completion
 1. Confirm all core challenges in the chapter are passed.
