@@ -67,7 +67,7 @@ Result: 3/3 passed — Challenge Complete!
 ```
 Then immediately:
 1. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md`).
-2. Update `.player/progress.yaml` (add challenge ID, reset `current_hint_level: 0`, record any `weak_spots` if they struggled before passing).
+2. Update `.player/progress.yaml` (add challenge ID, reset `current_hint_level: 0`, record any `weak_spots` if they struggled before passing) and append a concise pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, and breakthrough insight).
 3. Guide the player to capture 1–3 takeaways into `.player/playbook.md`.
 
 ### When Some Checks Fail
@@ -82,5 +82,5 @@ Then immediately:
 Result: 1/2 passed. Revise and run /verify again (or type /hint if stuck).
 ```
 Then:
-- Record the failed attempt / recurring mistake in `.player/progress.yaml` → `weak_spots` (silently) so future hints and `/build-chapter` can adapt.
+- Record the failed attempt / recurring mistake in `.player/progress.yaml` → `weak_spots` (silently) so future hints and `/build-chapter` can adapt. If this is the 2nd+ failed attempt on the same challenge, append a brief blocker note to `.player/journal.md`.
 - Remind them they only need to address the `[FAIL]` items and re-run `/verify`.

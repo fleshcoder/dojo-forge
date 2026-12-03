@@ -17,6 +17,7 @@ Read:
 - **Adaptive Personalization** (if files exist):
   - `.player/progress.yaml`: inspect `weak_spots`, `preferred_pace`, `narrative_preference`, and skipped chapters
   - `.player/playbook.md`: inspect how the player frames concepts and any personal real-world cases they care about
+  - `.player/journal.md`: skim recent breakthroughs and blockers to tailor challenge difficulty and callbacks
 
 If `BLUEPRINT.md` or `_research/` lacks enough depth for Chapter `$ARGUMENTS`, research and append findings to `_research/` before authoring.
 

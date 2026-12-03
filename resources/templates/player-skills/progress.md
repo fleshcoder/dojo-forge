@@ -5,7 +5,7 @@ description: Show the player's dojo progress, skills unlocked, Playbook status, 
 
 # Show Dojo Progress
 
-Read `course.yaml`, `.player/progress.yaml`, and `.player/playbook.md` (count sections/entries), then display a clean ASCII dashboard:
+Read `course.yaml`, `.player/progress.yaml`, `.player/playbook.md` (count sections/entries), and `.player/journal.md` (count logged entries / latest date), then display a clean ASCII dashboard:
 
 ```text
 === {{COURSE_TITLE}} — Dojo Progress ===
@@ -20,6 +20,7 @@ Ch04: <Title>                                [PLANNED - ready to forge]
 ...
 
 Personal Playbook (.player/playbook.md): X notes captured
+Learning Journal  (.player/journal.md):  Z logged milestones (last: <date>)
 Review Queue: Y concept(s) ready for a 1-min refresher (/review)
 Started: <date>
 ```

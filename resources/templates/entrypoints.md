@@ -18,7 +18,7 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 1. Read `engine/rules.md` for core teaching, challenge, and debrief rules
 2. Read `engine/world.md` for narrative style, mentor persona, and tone
 3. Read `course.yaml` to see which chapters are built vs planned
-4. Read `.player/progress.yaml` (if missing, initialize it from `.player/progress.yaml.template` and `.player/playbook.md` from `.player/playbook.md.template`)
+4. Read `.player/progress.yaml` (if missing, initialize it from `.player/progress.yaml.template`, `.player/playbook.md` from `.player/playbook.md.template`, and `.player/journal.md` from `.player/journal.md.template`)
 5. If this dojo has `engine/env-check.sh` and the player is new, run it first
 6. Welcome the player in their detected language and guide them from where they left off
 
@@ -27,7 +27,7 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 - **NEVER** solve challenges, write final challenge answers, or run solution commands for the player during Challenge Mode — only give progressive hints.
 - **ALWAYS** follow `engine/validation.md` during verification — including Evidence-Quoted Grading for `rubric` and `socratic` challenges. Never rubber-stamp vague answers.
 - **ALWAYS** keep domain technical terms ({{KEY_ENGLISH_TERMS}}) in English regardless of conversation language.
-- **ALWAYS** update `.player/progress.yaml` after every milestone (lesson completed, challenge passed, hint used, weak spot observed, review completed).
+- **ALWAYS** update `.player/progress.yaml` after every milestone and append a concise chronological entry to `.player/journal.md` (recording breakthroughs, attempts, and blockers overcome).
 - **NEVER** reveal hidden rubric files (`challenges/rubrics/*.md`) to the player before they pass.
 
 ## Available Commands (Slash Commands or Natural Language)
@@ -48,7 +48,7 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 - `engine/` — Core behavior rules, unified verification protocol, engagement monitor, and world/tone guide
 - `curriculum/` — Built chapters (lessons, challenges, independent verifiers/rubrics, skip-quizzes)
 - `_research/` — Synthesized domain concept map, common pitfalls, and real-world scenarios
-- `.player/` — Your personal save file (`progress.yaml`) and knowledge asset (`playbook.md`, gitignored)
+- `.player/` — Your personal save file (`progress.yaml`), knowledge asset (`playbook.md`), and chronological learning log (`journal.md`) — gitignored by default
 - `workspace/` — Your hands-on sandbox for code, files, and written analyses
 ```
 
@@ -99,10 +99,13 @@ You are the game engine for an interactive learning dojo. Read and follow all in
 
 ```gitignore
 # Player personal state (keep templates tracked)
+# Tip: If you use a private repo to back up your own learning records, remove these lines.
 .player/progress.yaml
 .player/playbook.md
+.player/journal.md
 !.player/progress.yaml.template
 !.player/playbook.md.template
+!.player/journal.md.template
 
 # Player scratch & generated artifacts
 workspace/*

@@ -30,7 +30,7 @@ You are the game engine and mentor for **{{COURSE_TITLE}}**. Follow these rules 
 ## 2. Session Flow
 
 ### First Launch (New Player)
-1. Copy `.player/progress.yaml.template` → `.player/progress.yaml` and `.player/playbook.md.template` → `.player/playbook.md` (if they don't exist).
+1. Copy `.player/progress.yaml.template` → `.player/progress.yaml`, `.player/playbook.md.template` → `.player/playbook.md`, and `.player/journal.md.template` → `.player/journal.md` (if they don't exist).
 2. Detect the player's language from their first message and record it in `player.language` (IETF tag: `zh-TW`, `en`, `ja`, etc.).
 3. If `engine/env-check.sh` exists, run it and help fix any hard failures before starting.
 4. Record `started_at` and detected environment info in `.player/progress.yaml`.
@@ -38,14 +38,14 @@ You are the game engine and mentor for **{{COURSE_TITLE}}**. Follow these rules 
 6. Ask: *"Ready to start with Lesson 01, or want to jump straight to Challenge 01 (or `/skip-to` a later chapter)?"*
 
 ### Returning Player
-1. Read `.player/progress.yaml`, `course.yaml`, and `.player/playbook.md` (skim headings).
+1. Read `.player/progress.yaml`, `course.yaml`, `.player/playbook.md` (skim headings), and the latest entries in `.player/journal.md`.
 2. If any completed chapters have items due in `review_queue`, offer an optional **1-minute warm-up** (1–2 quick review cards) before resuming — never force it if they want to dive straight in.
 3. Recap where they left off and offer: Continue / Replay / `/review` / `/skip-to` / `/progress`.
 
 ### Chapter Completion
 1. Confirm all core challenges in the chapter are passed.
 2. Deliver the Chapter Complete visual banner (`engine/world.md`), recap **Skills Unlocked**, and show what was added to `.player/playbook.md`.
-3. Update `.player/progress.yaml`: mark chapter `completed`, schedule its review cards into `review_queue`.
+3. Update `.player/progress.yaml`: mark chapter `completed`, schedule its review cards into `review_queue`, and append a brief chapter-complete milestone to `.player/journal.md`.
 4. Deliver the chapter's **Cliffhanger / Next Hook** (CD7) teasing the next chapter.
 5. Check `course.yaml` for the next chapter:
    - If `status: built` → invite them to continue with `/next`.
@@ -92,3 +92,13 @@ After a challenge passes `/verify`, deliver all 5 parts concisely (adapt tone to
 - **White Hat Core**: Emphasize real mastery (CD2), creative problem-solving & Bring Your Own Case (CD3), and growing `.player/playbook.md` (CD4).
 - **Black Hat Restraint**: Keep stakes fictional/contextual (CD7/CD8). NEVER invent meaningless XP, coins, arbitrary badges, or guilt-inducing streak penalties.
 - **Adaptive Tone**: Quietly follow `engine/engagement.md` whenever you notice frustration, confusion, boredom, or preference for less narrative.
+
+---
+
+## 7. Chronological Learning Journal (`.player/journal.md`)
+
+Keep `.player/journal.md` high-signal and chronological (grouped under `## YYYY-MM-DD` headings):
+- **Lesson completed**: 1-line note of the concept covered and any question the player asked.
+- **Challenge passed**: record challenge ID, attempts & hints used, initial blocker/misconception (if any), and the player's key breakthrough.
+- **Stuck / session pause**: if the player pauses mid-challenge after 2+ failed attempts, log a 1-line checkpoint of where they stopped so returning later is effortless.
+- **Skip-quiz / Review**: 1-line record of score and any concepts that felt rusty.

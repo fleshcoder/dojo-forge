@@ -17,7 +17,7 @@ Read:
 Check if `.player/progress.yaml` exists.
 
 ### New Player (file missing or `started_at` is empty)
-1. Initialize `.player/progress.yaml` from `.player/progress.yaml.template` and `.player/playbook.md` from `.player/playbook.md.template`.
+1. Initialize `.player/progress.yaml` from `.player/progress.yaml.template`, `.player/playbook.md` from `.player/playbook.md.template`, and `.player/journal.md` from `.player/journal.md.template`.
 2. Detect the player's language from their message and record it in `player.language`.
 3. If `engine/env-check.sh` exists, run `bash engine/env-check.sh`. If hard checks fail, help the player fix them before continuing.
 4. Record `started_at` (today's date) and environment info in `.player/progress.yaml`.
@@ -26,7 +26,7 @@ Check if `.player/progress.yaml` exists.
    - If `planned`: offer to run `/build-chapter 1` right now so they can start playing immediately.
 
 ### Returning Player
-1. Read `.player/progress.yaml` and check `review_queue` for any due concepts.
+1. Read `.player/progress.yaml`, check `review_queue` for any due concepts, and skim the latest entries in `.player/journal.md` so your recap reflects where they left off (including any recent blocker).
 2. Welcome them back briefly and recap their exact current position.
 3. If there are due review items, offer an **optional** 1-minute warm-up (1–2 quick cards from `/review`) before continuing — never force it.
 4. Offer clear next choices:

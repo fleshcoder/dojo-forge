@@ -21,4 +21,5 @@ description: Run a quick 1-2 minute spaced-repetition refresher on completed cha
 Update `.player/progress.yaml` → `review_queue`:
 - Answered solidly → double the interval (e.g., `1d → 3d → 7d → 14d → 30d`).
 - Hesitated or missed → reset interval to `1d` and note in `weak_spots`.
+- Append a 1-line summary of the review session to `.player/journal.md` (score + any concepts needing follow-up).
 - Never punish or shame misses — frame it as "caught a rusty bolt before it mattered."

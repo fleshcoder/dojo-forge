@@ -1,0 +1,15 @@
+# {{COURSE_TITLE}} — Learning Journal
+
+> 你的時間軸學習日誌。引擎會在每個關鍵節點（完成課程、通過挑戰、卡關突破、間隔複習）自動追加一筆精簡紀錄，保留「當初卡在哪裡、後來怎麼想通」的完整軌跡。
+
+---
+
+<!-- Entries are appended chronologically below by the dojo engine -->
+<!--
+## YYYY-MM-DD
+
+- **[Ch01 / Challenge 01 — Title]** `PASS` (attempts: 2, hints: 1)
+  - *Initial blocker:* Confused X with Y on first verify.
+  - *Breakthrough:* Realized Z by checking ...
+- **[Review]** 3/3 cards solid (`concept-a`, `concept-b`).
+-->

@@ -127,7 +127,8 @@ Phase 5: 品質驗收與交接
 ├── _research/                         # Phase 2 產出的 3 份研究素材
 ├── .player/
 │   ├── progress.yaml.template         # 玩家進度＋弱點標籤＋間隔複習存檔模板
-│   └── playbook.md.template           # CD4 個人作戰手冊模板
+│   ├── playbook.md.template           # CD4 個人作戰手冊模板
+│   └── journal.md.template            # 時間軸學習日誌模板（記錄嘗試次數、卡關與突破）
 ├── workspace/                         # 玩家實戰寫 code 或產出分析文件的工作區（附 .gitkeep）
 └── curriculum/
     └── ch01-<slug>/                   # 若使用者同意，立即鍛造第 1 章；其餘章節在 course.yaml 標為 planned
@@ -171,6 +172,6 @@ Phase 5: 品質驗收與交接
 
 當使用者在既有專案中要求「幫我建立第 N 章」或觸發 `/build-chapter N` 時：
 1. 讀取 `BLUEPRINT.md`、`course.yaml`、`_research/`、前兩章內容（保持連貫與不重複）。
-2. **動態適配（關鍵！）**：若 `.player/progress.yaml` 與 `.player/playbook.md` 已存在，先閱讀玩家的 `weak_spots`（常卡關點）、`preferred_pace`、`custom_interests` 與 Playbook 筆記，在生成第 N 章時自然融入針對性的複習鉤子與更貼近玩家真實場景的案例。
+2. **動態適配（關鍵！）**：若 `.player/progress.yaml`、`.player/playbook.md` 與 `.player/journal.md` 已存在，先閱讀玩家的 `weak_spots`（常卡關點）、近期突破歷程、`preferred_pace` 與 Playbook 筆記，在生成第 N 章時自然融入針對性的複習鉤子與更貼近玩家真實場景的案例。
 3. 若該章需要補充更新的領域資料，先補做研究並追加到 `_research/`。
 4. 產出完整章節檔案，跑 [qa-checklist.md](./references/qa-checklist.md)，並將 `course.yaml` 中該章狀態更新為 `built`。

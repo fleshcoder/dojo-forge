@@ -9,7 +9,7 @@
 - [ ] **無殘留佔位符**：全域搜尋 `{{` 與 `}}`，確認所有模板變數皆已替換為本道場真實內容（`.player/*.template` 裡的預期格式說明除外）。
 - [ ] **多工具入口齊全**：根目錄具備 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.cursorrules`、`.windsurfrules`、`.clinerules`、`.github/copilot-instructions.md`，且皆指向 `AGENTS.md` 並重申挑戰模式禁代答鐵律。
 - [ ] **玩家技能同步**：`.agents/skills/` 與 `.claude/skills/` 都包含完整玩家指令（`play`、`hint`、`verify`、`next`、`progress`、`skip-to`、`review`、`build-chapter`、`engage-check`），且 `engage-check` 標註 `user-invocable: false`。
-- [ ] **狀態保護**：`.gitignore` 已忽略 `.player/progress.yaml`、`.player/playbook.md`，但保留 `!.player/*.template`。
+- [ ] **狀態保護**：`.gitignore` 已忽略 `.player/progress.yaml`、`.player/playbook.md`、`.player/journal.md`，但保留 `!.player/*.template`。
 - [ ] **研究原料紮實**：`_research/` 內 3 份文件（`01-concept-map.md`、`02-common-pitfalls.md`、`03-real-world-scenarios.md`）皆具實質領域深度，非泛泛大綱。
 - [ ] **藍圖與設定同步**：`course.yaml` 中的章節清單、slug、驗收類型與 `BLUEPRINT.md` 完全一致，已建章節標為 `built`，未建章節標為 `planned`。
 

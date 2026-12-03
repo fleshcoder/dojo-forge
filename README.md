@@ -15,7 +15,7 @@
 | 被動閱讀長篇講義，隔天忘光 | 雙模式鎖定：教學模式示範原理，挑戰模式禁止代答，只給 3 階漸進提示 |
 | AI 容易太客氣，隨便說你答對了 | 統一驗收引擎：程式題跑自動化測試，知識題跑「二元規準＋引文舉證＋紅旗清單」 |
 | 一次生完容易灌水、跟不上你的進度 | 先建骨架與藍圖，再逐章鍛造；生下一章時會讀取你的弱點與筆記動態調整 |
-| 學完只剩一段聊天紀錄 | 每過一關把判斷法則寫進個人作戰手冊（`.player/playbook.md`），帶走自己的資產 |
+| 學完只剩一段聊天紀錄 | 留下三份個人紀錄：結構化進度與弱點（`progress.yaml`）、個人作戰手冊（`playbook.md`）、時間軸學習日誌（`journal.md`） |
 
 ---
 
@@ -118,7 +118,7 @@ dojo-forge/
     ├── engine/                          # 通用引擎（rules / validation / engagement / world）
     ├── player-skills/                   # 生成專案內建的 9 個玩家指令模板
     ├── chapter/                         # 章節、課程、挑戰、隱藏 rubric、quiz 模板
-    └── state/                           # course.yaml、progress.yaml、playbook.md 模板
+    └── state/                           # course.yaml、progress.yaml、playbook.md、journal.md 模板
 ```
 
 ---

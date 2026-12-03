@@ -23,12 +23,12 @@ Render the unified `[PASS] / [FAIL]` verification block from `engine/validation.
 ### If All Checks Pass
 1. Celebrate briefly in character (`engine/world.md`) and show the Challenge Complete banner.
 2. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md`), including proposing 1–3 crisp takeaways for `.player/playbook.md` (CD4) and asking the player to confirm/personalize them before writing.
-3. Update `.player/progress.yaml`: mark challenge completed, reset `current_hint_level: 0`, schedule review date.
+3. Update `.player/progress.yaml`: mark challenge completed, reset `current_hint_level: 0`, schedule review date. Append a concise pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, and breakthrough insight).
 4. Optionally deliver the challenge's **CD7 Twist Probe** (if defined in the rubric) as a fun bonus reflection.
 5. Check if all core challenges in the chapter are complete:
    - If yes: deliver the Chapter Complete banner, update chapter status to `completed`, tease the next chapter's Cliffhanger, and offer `/next` (or `/build-chapter <N+1>` if the next chapter is still `planned`).
 
 ### If Any Check Fails
 1. Clearly show passed vs failed criteria (with verbatim evidence on passes and specific observable gaps on fails — NEVER leak answers or show the raw rubric).
-2. Silently log the gap in `.player/progress.yaml` → `weak_spots` if it repeats.
+2. Silently log the gap in `.player/progress.yaml` → `weak_spots` if it repeats. If this is the 2nd+ failed attempt on this challenge, append a brief blocker checkpoint to `.player/journal.md`.
 3. Invite the player to revise just the failed items and run `/verify` again (or `/hint` if stuck).
