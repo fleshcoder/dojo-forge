@@ -102,6 +102,12 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 
 4 種可選氛圍（職場 RPG / 真實案例剖析 / 導師蘇格拉底對談 / 零廢話純實戰）會自動調整八角權重，學嚴肅主題不會被硬塞搞笑劇情。
 
+### 3. 三層視覺表達（終端機優先 ＋ HTML/SVG 升階）
+
+- **Tier 1（終端機原生，預設）**：優先用 `diff` 正誤對比、`call tree`、`pseudocode` 與純 ASCII 圖（寬度 ≤ 88 欄），並內建支援中文雙倍寬度的 `scripts/check_ascii_diagram.py` 機械驗收對齊，避免純終端機輸出未渲染的 Mermaid。
+- **Tier 2（複雜靜態圖）**：節點過多或需要幾何／拓撲結構時，產出零外部相依的單檔 **HTML + 內嵌 SVG**，於終端機回傳可點擊的 `file://` 連結。
+- **Tier 3（多方動態流程）**：涉及時間軸交接、狀態演變或演算法步驟時，產出帶步驟時間軸與播放控制的單檔互動 HTML（若本機裝有 `animated-flow-map` 或 `show-me` 亦會自動連動）。
+
 ---
 
 ## 專案結構
@@ -109,9 +115,12 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 ```text
 dojo-forge/
 ├── SKILL.md                             # 主控制流程（5 階段 + 逐章鍛造模式）
+├── scripts/
+│   └── check_ascii_diagram.py           # 支援 CJK 雙倍寬度的 ASCII 圖機械檢核器（預設 88 欄）
 ├── references/
 │   ├── pedagogy-and-octalysis.md        # 教學法心法與八角框架平衡檢核
 │   ├── verification-and-archetypes.md   # 三種驗收模式、知識型題型與防放水護欄
+│   ├── visual-teaching-guide.md         # 三層視覺教學指南（Terminal ASCII / SVG HTML / 動態流程）
 │   └── qa-checklist.md                  # 交付前品質驗收清單
 └── resources/templates/
     ├── entrypoints.md                   # 多 AI 編輯器入口模板與 .gitignore

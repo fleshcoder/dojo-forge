@@ -27,6 +27,10 @@
   - **無假遊戲化**：全章沒有無意義的 XP、金幣、空洞徽章。
 - [ ] **跳級與複習齊全**：`quiz.md` 含 5 題情境式選擇題（非死背定義）＋ 3–5 張間隔複習快問卡，且每題附詳解並對應回特定 Lesson。
 - [ ] **名詞與風格一致**：角色名、道場名、英文專業術語全文一致，沒有中途換名或中英混亂。
+- [ ] **終端機視覺與圖表檢核**：
+  - 對本章 `README.md` 與 `lessons/*.md` 執行 `python3 engine/check_ascii_diagram.py --markdown <file>` 全數通過（`OK:`，≤ 88 欄、無 Unicode 框線、CJK 對齊正確）。
+  - 純終端機教材未殘留無法渲染的 `mermaid` 區塊；正誤對照優先使用 `diff`。
+  - 若本章產出 Tier 2/3 `visuals/*.html`（SVG 或動態流程），皆為零外部 CDN 依賴的單檔 HTML，且於對應 Lesson 附上連結。
 
 ---
 

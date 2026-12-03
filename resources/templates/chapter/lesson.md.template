@@ -15,8 +15,10 @@
 {{CORE_EXPLANATION_AND_ANALOGY}}
 
 ```text
-{{ASCII_DIAGRAM_SHOWING_MECHANISM}}
+{{PLAIN_ASCII_DIAGRAM_MAX_88_COLS_VERIFIED_BY_CHECK_ASCII_DIAGRAM_PY}}
 ```
+
+*(Optional Tier 2/3 Visual: if this concept is too complex or dynamic for ASCII, link `[Interactive Visual](visuals/<name>.html)` here.)*
 
 ---
 
@@ -28,8 +30,12 @@
 
 ## Common Misconception (Pitfall Alert)
 
-- **What beginners assume:** {{WRONG_ASSUMPTION}}
-- **What actually happens:** {{REALITY_AND_WHY}}
+```diff
+- {{WRONG_ASSUMPTION_OR_BROKEN_PATTERN}}
++ {{CORRECT_MENTAL_MODEL_OR_FIX}}
+```
+
+- **Why it traps beginners:** {{REALITY_AND_WHY}}
 
 ---
 

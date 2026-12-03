@@ -38,6 +38,7 @@ Create `curriculum/chXX-<slug>/`:
 
 ## Step 3: Self-QA Before Handoff
 - Verify zero leftover placeholders (`{{...}}`) and consistent terminology/character names.
+- Run `python3 engine/check_ascii_diagram.py --markdown` on the new chapter's `README.md` and `lessons/*.md` to confirm every ASCII diagram is aligned (including CJK double-width), uses `+ - | > < v ^`, and fits within 88 display columns. If a concept has >6 nodes or multi-step flow, add a self-contained HTML+SVG/animated visual in `curriculum/chXX-<slug>/visuals/`.
 - For any `script` verifier: run a smoke test if environment allows to confirm it runs cleanly and fails on an unsolved state.
 - For any `rubric` / `socratic` verifier: verify every criterion is binary/observable and has Red Flags.
 - Update `course.yaml`: change Chapter `$ARGUMENTS` status from `planned` to `built`.

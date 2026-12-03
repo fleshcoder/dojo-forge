@@ -55,7 +55,7 @@ Phase 5: 品質驗收與交接
 
 ### Phase 2：資料蒐集與備課萃取
 
-在寫任何一頁課程之前，先讀 [pedagogy-and-octalysis.md](./references/pedagogy-and-octalysis.md) 與 [verification-and-archetypes.md](./references/verification-and-archetypes.md)。
+在寫任何一頁課程之前，先讀 [pedagogy-and-octalysis.md](./references/pedagogy-and-octalysis.md)、[verification-and-archetypes.md](./references/verification-and-archetypes.md) 與 [visual-teaching-guide.md](./references/visual-teaching-guide.md)。
 
 接著依資料來源展開研究：
 - **有使用者提供的資料**：完整閱讀檔案／目錄／程式碼，找出核心概念、隱含假設與實務細節。
@@ -123,6 +123,7 @@ Phase 5: 品質驗收與交接
 │   ├── validation.md                  # 統一驗收協議（script / rubric / socratic + 防放水規則）
 │   ├── engagement.md                  # 隱形投入度偵測策略
 │   ├── world.md                       # 本道場專屬世界觀、角色、語氣與視覺元素
+│   ├── check_ascii_diagram.py         # 從本 Skill scripts/ 複製的 CJK 寬度 ASCII 圖檢核器
 │   └── (可選) env-check.sh / cleanup.sh  # 僅在有 script 類本機環境需求時建立
 ├── _research/                         # Phase 2 產出的 3 份研究素材
 ├── .player/
@@ -158,8 +159,9 @@ Phase 5: 品質驗收與交接
 完成骨架（及已鍛造章節）後，**必須**逐項執行 [qa-checklist.md](./references/qa-checklist.md)：
 1. 檢查零殘留 `{{...}}` 佔位符、跨檔命名一致。
 2. 檢查每題 Challenge 的驗證腳本或 Rubric 是否獨立不互撞、失敗提示不洩漏直接答案。
-3. **若有 `script` 題且本機環境允許**：實際跑一次煙霧測試（未解狀態必須 FAIL，確保測試腳本本身語法無誤且能執行）。
-4. 更新 `course.yaml` 標註各章節狀態（`built` vs `planned`）。
+3. **視覺與 ASCII 圖驗收**：對已鍛造章節的 `README.md` 與 `lessons/*.md` 執行 `python3 engine/check_ascii_diagram.py --markdown <file>` 確認所有圖表無錯位、無禁字元且 ≤ 88 欄；若有高複雜度架構或動態多方流程，依 [visual-teaching-guide.md](./references/visual-teaching-guide.md) 補充單檔 HTML+SVG／互動流程圖至 `curriculum/chXX-.../visuals/`。
+4. **若有 `script` 題且本機環境允許**：實際跑一次煙霧測試（未解狀態必須 FAIL，確保測試腳本本身語法無誤且能執行）。
+5. 更新 `course.yaml` 標註各章節狀態（`built` vs `planned`）。
 
 最後向使用者簡潔回報：
 - 專案路徑與已建置的內容
