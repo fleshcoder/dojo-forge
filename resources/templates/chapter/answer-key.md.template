@@ -1,0 +1,77 @@
+# Answer Key — Chapter {{CH_NUM}}: {{CHAPTER_TITLE}}
+
+> **ENGINE ONLY — spoilers.** The engine reads this file silently; never show its raw
+> contents to the player. Reveal an item only after the player has answered it
+> (micro-check, quiz question, review card) or passed it (challenge debrief).
+> Every answer for this chapter lives here. Lessons, challenges, `README.md`, and `quiz.md`
+> contain only what the player is meant to see before answering.
+
+---
+
+## 1. Lesson Micro-Check Answers
+
+Used in Teaching Mode (`engine/rules.md` → Player Turns): wait for the player's reply, then
+respond to what they actually said and rejoin the must-teach point.
+
+### Lesson {{LESSON_NUM}}
+- **Must-teach points (every player learns these, whatever path they take):**
+  - {{MUST_TEACH_POINT_1}}
+  - {{MUST_TEACH_POINT_2}}
+
+#### Player Turn {{TURN_NUM}} — {{SHORT_TURN_LABEL}}
+- **Expected judgment:** {{EXPECTED_JUDGMENT}}
+- **Common wrong answer → consequence:** {{WRONG_ANSWER_1}} → {{CONSEQUENCE_IN_STYLE_FORM_1}}
+- **Common wrong answer → consequence:** {{WRONG_ANSWER_2}} → {{CONSEQUENCE_IN_STYLE_FORM_2}}
+- **Rejoins at:** {{THE_MUST_TEACH_POINT_THIS_TURN_ACTUALLY_TESTS}}
+
+*(One block per `▶` Player Turn in the lesson, in the same order.)*
+
+#### Micro-Check
+- **Expected answer:** {{MICRO_CHECK_EXPECTED_ANSWER}}
+- **Accept if the reply shows:** {{MINIMUM_SIGNAL_THAT_COUNTS_AS_CORRECT}}
+- **Patch if wrong:** {{TWO_SENTENCE_CORRECTION}}
+
+*(Repeat for every lesson in this chapter.)*
+
+---
+
+## 2. Challenge Debrief Notes
+
+Used for the 5-Part Post-Mission Debrief after `/verify` passes (`engine/rules.md` §3).
+`script` challenges have no rubric file, so their debrief lives only here.
+
+### Challenge {{CHALLENGE_NUM}} — {{CHALLENGE_TITLE}}
+- **Reference solution (engine only):** {{REFERENCE_SOLUTION_OR_KEY_CONCLUSION}}
+  <!-- script challenges: put each solution file in its own fenced block whose first line is
+       `-- file: <path>` (or `# file: <path>`), so the smoke test can extract it. -->
+- **Why it works:** {{DEBRIEF_WHY}}
+- **Real-world connection:** {{DEBRIEF_REALWORLD}}
+- **Stress / Interview angle:** {{DEBRIEF_INTERVIEW}}
+- **Suggested Playbook bullet (use only to sharpen the player's own words):** {{SUGGESTED_PLAYBOOK_BULLET}}
+
+*(Repeat for every challenge in this chapter.)*
+
+---
+
+## 3. Skip-Level Quiz Answers (`/skip-to`, Exit Check)
+
+One row per question in `quiz.md`. The Review Lesson column points to the lesson that covers it.
+
+| # | Answer | Explanation | Review Lesson |
+|---|--------|-------------|---------------|
+| Q{{N}} | **{{ANSWER}}** | {{EXPLANATION}} | Lesson {{LESSON_NUM}} |
+
+---
+
+## 4. Review Card Answers (`/review`, warm-up)
+
+One entry per card in `quiz.md` → Review Cards.
+
+- **Card ch{{CH_NUM}}-{{CARD_NUM}} (`{{CONCEPT_TAG}}`):** {{KEY_INSIGHT}}   <!-- same ID as quiz.md and progress.yaml review_queue.card_id -->
+
+---
+
+## 5. Chapter Exit Check (synthesis prompt)
+
+- **Prompt:** {{CROSS_LESSON_SYNTHESIS_PROMPT}}
+- **A solid answer connects:** {{KEY_POINTS_THE_SUMMARY_MUST_LINK}}

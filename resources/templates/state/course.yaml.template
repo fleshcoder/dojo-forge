@@ -2,10 +2,11 @@
 course:
   title: "{{COURSE_TITLE}}"
   slug: "{{COURSE_SLUG}}"
+  language: "{{COURSE_LANGUAGE}}"   # e.g. zh-TW; every curriculum file is written in this language
   domain_type: "{{technical | knowledge | hybrid}}"
   style_mode: "{{story-rpg | case-study | socratic-mentor | zero-fluff}}"
-  verifiers_used: [script, rubric, socratic]
-  requires_local_env: false
+  verifiers_used: [{{VERIFIERS_ACTUALLY_USED_e.g._script, rubric}}]   # hybrids are listed as e.g. rubric+socratic
+  requires_local_env: {{true_if_any_script_challenge_else_false}}
   keep_english_terms:
     - "{{TERM_1}}"
     - "{{TERM_2}}"

@@ -57,7 +57,7 @@ Phase 2: 主動研究萃取         查資料或讀你給的檔案 → 產出概
     ↓
 Phase 3: 藍圖與檢核 [確認 2]  提出完整路線圖與八角動機配置（BLUEPRINT.md），拍板後才動工
     ↓
-Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 10 個玩家指令，先建好第 1 章可馬上開玩
+Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 9 個玩家指令，先建好第 1 章可馬上開玩
     ↓
 Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防資源衝突、煙霧測試）後交付
 ```
@@ -68,7 +68,7 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 
 - `/play` — 開始或從上次精準斷點接續（不重頭講已學段落；回鍋附 1 分鐘可選暖身複習）
 - `/pause` — 暫停並寫入精準斷點存檔（記錄停在哪一段、已過的檢查項／追問與編輯中檔案），方便換新 session 無痛接軌
-- `/hint` — 3 階漸進提示（方向 → 縮小範圍 → 臨門一腳），連卡 3 次提供 Guided Mode 陪跑
+- `/hint` — 3 階漸進提示（方向 → 縮小範圍 → 檢核框架與關鍵線索），連卡 3 次提供 Guided Mode 陪跑
 - `/verify` — 依題目設定自動跑 `script`、`rubric` 或 `socratic` 驗收
 - `/next` — 推進下一課、下一題或下一章
 - `/progress` — 查看能力樹解鎖進度、個人 Playbook 累積量與待複習概念
@@ -99,7 +99,7 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 - **CD3 創造力與回饋**：每章保留開放解題空間，或讓玩家帶入自身真實案例（Bring Your Own Case）。
 - **CD4 所有權與擁有感**：每過一關把心得沉澱到 `.player/playbook.md`，學完帶走一份能上戰場的個人手冊。
 - **CD5 社會影響力**：透過導師陪跑與費曼教學（教會虛構新手）建立互動感。
-- **CD6 / CD7 / CD8**：僅輕量點火（主線破完解鎖 Bonus 隱藏關、章末懸念與突發反轉追問、虛擬情境張力與溫和的概念生鏽提醒）。
+- **CD6 / CD7 / CD8**：僅輕量點火（主線破完解鎖 Bonus 隱藏關、章末銜接下一章（依風格：懸念或下一個限制）與突發反轉追問、虛擬情境張力與溫和的概念生鏽提醒）。
 
 ### 3. 四種獨立教學風格 Sub-Rules（杜絕風格污染）
 
@@ -136,8 +136,8 @@ dojo-forge/
 └── resources/templates/
     ├── entrypoints.md                   # 多 AI 編輯器入口模板與 .gitignore
     ├── engine/                          # 通用引擎（rules / validation / engagement / world）
-    ├── player-skills/                   # 生成專案內建的 10 個玩家指令模板
-    ├── chapter/                         # 章節、課程、挑戰、隱藏 rubric、quiz 模板
+    ├── player-skills/                   # 生成專案內建的 9 個玩家指令模板
+    ├── chapter/                         # 章節、課程、挑戰、隱藏 rubric、quiz、答案檔（answer-key）模板
     └── state/                           # course.yaml、progress.yaml、playbook.md、journal.md 模板
 ```
 

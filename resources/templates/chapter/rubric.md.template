@@ -7,9 +7,11 @@
 
 ## Binary Observable Checks (`rubric` / `socratic`)
 
+<!-- socratic: these checks grade the player's explanation; each probe's Mastery Signal must also pass. -->
+
 1. **[Check 1 — {{SHORT_NAME}}]**
-   - **Pass Condition:** {{SPECIFIC_OBSERVABLE_CONDITION_1}}
-   - **Fail Nudge (no answer leak):** {{DIRECTIONAL_HINT_IF_FAILED_1}}
+   - **Pass Condition:** {{SPECIFIC_OBSERVABLE_CONDITION_1_WITH_EXPLICIT_THRESHOLD_e.g._all_four_segments_or_at_least_2_of_A_B_C}}
+   - **Fail Nudge (no answer leak):** {{WHERE_TO_LOOK_NOT_WHAT_TO_FIND_1}}
 
 2. **[Check 2 — {{SHORT_NAME}}]**
    - **Pass Condition:** {{SPECIFIC_OBSERVABLE_CONDITION_2}}
@@ -31,7 +33,7 @@ If the player triggers any of these, DO NOT mark the related check `[PASS]` — 
 
 ---
 
-## Edge-Case Probes *(Required for `socratic` mode; ask 1 at a time before final grade)*
+## Edge-Case Probes *(socratic and rubric+socratic only; delete this section for rubric-only challenges. Ask 1 at a time before the final grade.)*
 
 1. **Probe 1:** "{{CHALLENGING_COUNTEREXAMPLE_OR_BOUNDARY_QUESTION_1}}"
    - *Mastery Signal:* {{WHAT_A_SOLID_RESPONSE_MUST_SHOW_1}}
@@ -45,3 +47,5 @@ If the player triggers any of these, DO NOT mark the related check `[PASS]` — 
 *(Only ask AFTER awarding PASS, purely to spark curiosity — does not revoke PASS)*
 
 > "{{WHAT_IF_TWIST_QUESTION}}"
+
+- **A good answer touches:** {{WHAT_A_STRONG_REPLY_MENTIONS}}

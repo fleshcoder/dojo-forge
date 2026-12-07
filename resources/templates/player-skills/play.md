@@ -12,6 +12,7 @@ Read:
 - `engine/rules.md`
 - `engine/style-rule.md`
 - `engine/world.md`
+- `engine/engagement.md`
 - `course.yaml`
 
 ## Step 2: Check Player State

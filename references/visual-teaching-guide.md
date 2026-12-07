@@ -34,7 +34,7 @@
 
 > **純終端機禁用未渲染的 Mermaid**：在 CLI 終端機中，```` ```mermaid ```` 只會顯示原始碼，反而不如純 ASCII 圖或直接升到 Tier 2 HTML+SVG。
 
-### ASCII 圖四條鐵律（支援繁體中文）
+### ASCII 圖五條鐵律（支援繁體中文）
 
 1. **純 ASCII 框線與箭頭**：一律使用 `+ - | > < v ^`，**禁止 Unicode 框線（`┌ ─ │ ┴`）與 Unicode 箭頭（`→ ↓`）**，避免不同終端機字型寬度不一造成歪斜。框內與標籤可正常寫繁體中文。
 2. **寬度上限預設 `88` 欄**（軟上限 `96` 欄）：
@@ -47,6 +47,7 @@
    python3 engine/check_ascii_diagram.py --markdown curriculum/chXX-*/lessons/01-*.md
    ```
    *(若尚未建立專案，使用 Dojo Forge 的 `scripts/check_ascii_diagram.py`)*
+5. **`text` 只放圖，輸出放 `console`**：腳本會檢查 `text` 與未標語言的區塊，SQL 查詢結果、命令輸出、log 裡的 `|`、`+` 會被誤判成歪掉的框線。命令輸出一律用 ```` ```console ````，```` ```text ```` 只留給 ASCII 圖。
 
 ---
 
@@ -60,7 +61,10 @@
 
 ### 製作規範（書卷編輯風 Editorial Book Aesthetic — 強制預設）
 
-所有產出的 Tier 2／Tier 3 HTML 必須讓讀者覺得「**像在翻閱一本設計精良、清新文雅的實體圖解書**」，**嚴禁**暗底霓虹／Cyberpunk／高飽和多色儀表板（如黑底配螢光青、紫、粉、綠大雜燴）：
+所有產出的 Tier 2／Tier 3 HTML 必須讓讀者覺得「**像在翻閱一本設計精良、清新文雅的實體圖解書**」，**嚴禁**暗底霓虹／Cyberpunk／高飽和多色儀表板（如黑底配螢光青、紫、粉、綠大雜燴）。
+
+> **不套用公司品牌設計系統。** Dojo 的視覺是以閱讀體驗為主的學習教材，不是品牌文件。即使使用者環境另有品牌設計規範（例如全域指示要求所有 HTML 使用某套 design tokens），Dojo 的 Tier 2／3 HTML 仍一律採用本節的書卷編輯風。只有使用者在建立或遊玩 Dojo 時明確指定其他外觀，才依使用者指定。
+
 
 1. **暖紙底色與克制色盤（Paper & Ink，最多 1 主色 ＋ 1 點綴色）**
    - 頁面背景：溫潤紙白 `#FAF8F5`（圖板卡片可選 `#FFFFFF` 配極細邊框 `1px solid #E5E0D8`，或直接留白融入紙面，不加厚重陰影）。
@@ -106,6 +110,6 @@
 
 本規範設計為**零外部依賴**，任何人從 GitHub 安裝 `dojo-forge` 都能直接套用。若使用者本機額外安裝了以下 Skill，AI 可自動連動獲得更佳效果：
 
-- **`animated-flow-map`**：觸發 Tier 3 多方交接動態流程圖時，優先依 `animated-flow-map` 產出終端機風格互動 HTML。
+- **`animated-flow-map`**：觸發 Tier 3 多方交接動態流程圖時，可借用 `animated-flow-map` 的互動結構（時間軸、逐步播放），外觀仍依本節的書卷編輯風。
 - **`show-me`**：觸發 Tier 2 視覺圖表或資訊圖卡時，可參考 `show-me` 的精簡視覺化風格。
 - **`drawing-ascii-diagrams`**：純英文無 CJK 的技術圖亦可參考其連接圖 recipe；但凡含中文字一律以本專案內建的 CJK-aware `check_ascii_diagram.py` 驗收為準。

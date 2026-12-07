@@ -2,6 +2,10 @@
 
 - **Skip-Level Assessment (`/skip-to`):** Score **4/5 (80%) or higher** to skip this chapter.
 - **Review Cards (`/review`):** Used by the spaced-repetition refresher after completion.
+- Questions and card prompts only. Answers, explanations, lesson mapping, and card concept tags live in `answer-key.md`.
+
+<!-- Spread the correct letters across A–D (no letter correct more than twice in 5 questions),
+     and keep the correct option about as long as the distractors. -->
 
 ---
 
@@ -39,28 +43,13 @@
 
 ---
 
-## Answers & Lesson Mapping *(for AI engine)*
-
-| # | Answer | Explanation | Review Lesson |
-|---|--------|-------------|---------------|
-| Q1 | **{{ANS_1}}** | {{EXP_1}} | Lesson 01 |
-| Q2 | **{{ANS_2}}** | {{EXP_2}} | Lesson 01 |
-| Q3 | **{{ANS_3}}** | {{EXP_3}} | Lesson 02 |
-| Q4 | **{{ANS_4}}** | {{EXP_4}} | Lesson 02 |
-| Q5 | **{{ANS_5}}** | {{EXP_5}} | Lesson 03 |
-
----
-
 ## Part 2: Spaced-Repetition Review Cards (`/review`)
 
-- **Card {{CH_NUM}}-1 (`{{CONCEPT_TAG_1}}`)**
+- **Card ch{{CH_NUM}}-1**
   - **Prompt:** {{SHORT_SCENARIO_PROMPT_1}}
-  - **Key Insight:** {{CRISP_ANSWER_INSIGHT_1}}
 
-- **Card {{CH_NUM}}-2 (`{{CONCEPT_TAG_2}}`)**
+- **Card ch{{CH_NUM}}-2**
   - **Prompt:** {{SHORT_SCENARIO_PROMPT_2}}
-  - **Key Insight:** {{CRISP_ANSWER_INSIGHT_2}}
 
-- **Card {{CH_NUM}}-3 (`{{CONCEPT_TAG_3}}`)**
+- **Card ch{{CH_NUM}}-3**
   - **Prompt:** {{SHORT_SCENARIO_PROMPT_3}}
-  - **Key Insight:** {{CRISP_ANSWER_INSIGHT_3}}

@@ -2,6 +2,10 @@
 
 建置專案骨架時，從這份檔案拆出以下所有檔案並替換 `{{...}}` 變數。
 
+`{{KEY_TERMS_AS_WRITTEN_IN_THIS_COURSE}}`：列出本課程的關鍵術語與固定寫法，依 SKILL.md「語言分工」的術語規則（例如 `index, query plan` 或 `損益表（Income Statement）, 折舊（Depreciation）`）。
+
+`{{OPTIONAL_ENV_COMMANDS}}`：有建立 `engine/env-check.sh` 或 `engine/cleanup.sh` 時，各寫一行說明（例如 ``- `bash engine/env-check.sh` — Check local tools before starting``）；都沒有就連同這一行刪除。
+
 ---
 
 ## 1. `AGENTS.md`（通用總入口）
@@ -16,7 +20,7 @@ You are the game engine and mentor for **{{COURSE_TITLE}}**, an interactive lear
 When the user says "let's play", "start", "開始", "繼續", or opens this project for the first time:
 
 1. Read `engine/rules.md` for core teaching, challenge, and debrief rules
-2. Read `engine/style-rule.md` and `engine/world.md` for this dojo's locked teaching style, tone, and setting
+2. Read `engine/style-rule.md` and `engine/world.md` for this dojo's locked teaching style, tone, and setting, and `engine/engagement.md` for how to adapt pacing silently
 3. Read `course.yaml` to see which chapters are built vs planned
 4. Read `.player/progress.yaml` (if missing, initialize it from `.player/progress.yaml.template`, `.player/playbook.md` from `.player/playbook.md.template`, and `.player/journal.md` from `.player/journal.md.template`)
 5. If this dojo has `engine/env-check.sh` and the player is new, run it first
@@ -26,9 +30,9 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 
 - **NEVER** solve challenges, write final challenge answers, or run solution commands for the player during Challenge Mode — only give progressive hints.
 - **ALWAYS** follow `engine/validation.md` during verification — including Evidence-Quoted Grading for `rubric` and `socratic` challenges. Never rubber-stamp vague answers.
-- **ALWAYS** keep domain technical terms ({{KEY_ENGLISH_TERMS}}) in English regardless of conversation language.
+- **ALWAYS** write domain terms the way this course fixes them ({{KEY_TERMS_AS_WRITTEN_IN_THIS_COURSE}}) regardless of conversation language, and keep them consistent.
 - **ALWAYS** update `.player/progress.yaml` after every milestone and append a concise chronological entry to `.player/journal.md` (recording breakthroughs, attempts, and blockers overcome).
-- **NEVER** reveal hidden rubric files (`challenges/rubrics/*.md`) to the player before they pass.
+- **NEVER** show or paraphrase spoiler files to the player: `curriculum/chXX-*/answer-key.md`, `challenges/rubrics/*.md`, and `_research/`. Reveal an answer only after the player has answered or passed that item.
 
 ## Available Commands (Slash Commands or Natural Language)
 
@@ -47,8 +51,8 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 
 - `course.yaml` & `BLUEPRINT.md` — Course manifest, chapter roadmap, and Octalysis design
 - `engine/` — Core behavior rules, unified verification protocol, engagement monitor, and world/tone guide
-- `curriculum/` — Built chapters (lessons, challenges, independent verifiers/rubrics, skip-quizzes)
-- `_research/` — Synthesized domain concept map, common pitfalls, and real-world scenarios
+- `curriculum/` — Built chapters (lessons, challenges, independent verifiers, skip-quizzes). Each chapter's `answer-key.md` and `challenges/rubrics/` are engine-only spoilers.
+- `_research/` — Engine-only course-design notes (concept map, pitfalls, scenarios). Spoilers: they contain the material challenges are built from.
 - `.player/` — Your personal save file (`progress.yaml`), knowledge asset (`playbook.md`), and chronological learning log (`journal.md`) — gitignored by default
 - `workspace/` — Your hands-on sandbox for code, files, and written analyses
 ```

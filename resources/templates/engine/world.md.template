@@ -5,8 +5,9 @@
 ## Style & Setting
 - **Selected Style**: `{{STYLE_MODE}}` *(one of: `story-rpg` | `case-study` | `socratic-mentor` | `zero-fluff`)*
 - **Setting / World (for `story-rpg`)**: {{WORLD_SETTING_TAILORED_TO_LEARNER_BACKGROUND}}
-- **Core Mission (CD1)**: {{CORE_MISSION_STATEMENT}}
-- **Personal Asset Built Across Course (CD4)**: `.player/playbook.md` — {{PLAYBOOK_VISION}}
+- **Core Mission**: {{CORE_MISSION_STATEMENT}}
+- **Player Role**: {{PLAYER_ROLE}} *(story-rpg: who the player is in this world, who relies on them, and what their calls affect; case-study: the seat they sit in, e.g. the analyst deciding before the outcome is known; socratic-mentor / zero-fluff: one line on the role they practice, e.g. the engineer on call)*
+- **Personal Asset Built Across Course**: `.player/playbook.md` — {{PLAYBOOK_VISION}}
 
 ---
 
@@ -36,10 +37,10 @@
 
 ## Chapter Arc / Progression Hooks
 
-*(從 `BLUEPRINT.md` 同步各章的開場脈絡與懸念／銜接點)*
+*(從 `BLUEPRINT.md` 同步，**每一章一行**；開場與銜接的寫法依 `engine/style-rule.md` 的「章節開場」與「章末銜接」)*
 
-- **Ch01 — "{{CH01_TITLE}}"**: {{CH01_OPENING}} → *Next Hook*: {{CH01_CLIFFHANGER}}
-- **Ch02 — "{{CH02_TITLE}}"**: {{CH02_OPENING}} → *Next Hook*: {{CH02_CLIFFHANGER}}
+- **Ch01 — "{{CH01_TITLE}}"**: {{CH01_OPENING}} → *Next Hook*: {{CH01_NEXT_HOOK}}
+- *(Ch02 … ChNN：同格式，每章一行)*
 
 ---
 
@@ -47,26 +48,26 @@
 
 ### Challenge Complete Banner
 ```text
-  .----------------------------------------.
+  +----------------------------------------+
   |   * CHALLENGE COMPLETE *               |
   |                                        |
-  |   {{CHALLENGE_TITLE}}: RESOLVED        |
+  |   <challenge title>: RESOLVED          |
   |                                        |
   |   Skills unlocked:                     |
   |   [x] <skill 1>                        |
   |   [x] <skill 2>                        |
-  '----------------------------------------'
+  +----------------------------------------+
 ```
 
 ### Chapter Complete Banner
 ```text
-  .----------------------------------------.
-  |                                        |
-  |   CHAPTER X COMPLETE                   |
-  |   "<chapter title>"                    |
-  |                                        |
-  |   Playbook updated: .player/playbook.md|
-  |   Next: "<next chapter title>"         |
-  |                                        |
-  '----------------------------------------'
+  +-------------------------------------------+
+  |                                           |
+  |   CHAPTER X COMPLETE                      |
+  |   "<chapter title>"                       |
+  |                                           |
+  |   Playbook updated: .player/playbook.md   |
+  |   Next: "<next chapter title>"            |
+  |                                           |
+  +-------------------------------------------+
 ```

@@ -1,43 +1,46 @@
 # Lesson {{LESSON_NUM}}: {{LESSON_TITLE}}
 
 <!--
-Authoring rule: Follow `engine/style-rule.md` strictly for the opening hook,
-walkthrough voice, misconception framing, and 30-second Micro-Check format.
-Do NOT invent RPG characters if style is `case-study`, `socratic-mentor`, or `zero-fluff`.
+Authoring rules:
+1. Section order and headings come from `engine/style-rule.md` → its Lesson structure
+   (story-rpg: 6 beats / case-study: 6 / socratic-mentor: 4 / zero-fluff: 6).
+   story-rpg treats the beats as a default rhythm and uses scene headings instead of
+   beat names (see its style rule). Write everything in `course.yaml` → `course.language`.
+2. Every block marked REQUIRED below must appear inside that structure, in the
+   section where the style rule puts it. Do not add extra sections the style rule lacks.
+3. ```text fences are for ASCII diagrams only (checked by engine/check_ascii_diagram.py).
+   Put command output, query results, and logs in ```console fences.
+4. Do NOT invent characters unless the style is `story-rpg`.
+5. This file is player-facing and contains no answers. The Micro-Check answer goes in
+   `answer-key.md` → Lesson Micro-Check Answers (not in an HTML comment here).
+   A Player Turn's prompt, and everything before it (including earlier lessons), must not
+   state its answer; the teaching after the turn may explain it, because the engine stops
+   there. The Micro-Check's answer appears nowhere in this file, including the recap after it.
 -->
 
-{{STYLE_SPECIFIC_OPENING_HOOK}}
+{{STYLE_RULE_SECTIONS_IN_ORDER}}
 
----
+<!-- The blocks below are not extra sections: place each one inside the style section named in its comment. -->
 
-## Why This Matters
-
-{{PROBLEM_BEFORE_THIS_CONCEPT_EXISTS}}
-
----
-
-## The Mental Model
-
-{{CORE_EXPLANATION_AND_ANALOGY}}
-
+<!-- REQUIRED: one mental-model visual (inside the style's mental-model section).
+     Default is an ASCII diagram; use a call tree, pseudocode, or rule table instead only
+     when the style rule lists it (e.g. zero-fluff). -->
 ```text
 {{PLAIN_ASCII_DIAGRAM_MAX_88_COLS_VERIFIED_BY_CHECK_ASCII_DIAGRAM_PY}}
 ```
 
-*(Optional Tier 2/3 Visual: if this concept is too complex or dynamic for ASCII, link `[Interactive Visual](visuals/<name>.html)` here.)*
+*(Optional Tier 2/3 Visual: if this concept is too complex or dynamic for ASCII, link `[Interactive Visual](visuals/<name>.html)` here, or after the last Player Turn the visual would answer.)*
 
----
+<!-- REQUIRED: at least 2 Player Turns before the Micro-Check, placed wherever the lesson
+     needs the player's judgment (form per style rule → 玩家回合). Each is one blockquote
+     line starting with `▶` (the engine stops there and waits), followed by a short label in
+     course.language. Vary what a correct answer looks like: a character's claim is sometimes
+     right, and some turns ask for a prediction or a choice rather than agree/disagree, so
+     the answer is never guessable from the pattern. The expected answer, common wrong answers with their consequence,
+     and the must-teach point it leads to go in answer-key.md → Lesson {{LESSON_NUM}}. -->
+> ▶ {{PLAYER_TURN_LABEL_IN_COURSE_LANGUAGE}}：{{PLAYER_TURN_PROMPT}}
 
-## Walkthrough / In Action
-
-{{STYLE_SPECIFIC_WALKTHROUGH_OR_CASE_OR_EXAMPLE}}
-
----
-
-## Common Pitfall (`diff`)
-
-{{STYLE_SPECIFIC_MISCONCEPTION_TRIGGER}}
-
+<!-- REQUIRED: misconception diff (inside the style's pitfall / assumption / anti-pattern section) -->
 ```diff
 - {{WRONG_ASSUMPTION_OR_BROKEN_PATTERN}}
 + {{CORRECT_MENTAL_MODEL_OR_FIX}}
@@ -45,18 +48,13 @@ Do NOT invent RPG characters if style is `case-study`, `socratic-mentor`, or `ze
 
 {{CONCISE_ROOT_CAUSE_EXPLANATION}}
 
----
-
-## 30-Second Micro-Check
-
+<!-- REQUIRED: 30-second Micro-Check prompt only, formatted per style rule. It poses a new
+     situation: the prompt (including any output it quotes) must not already state its answer.
+     Its expected answer is REQUIRED in answer-key.md → Lesson Micro-Check Answers. -->
 {{STYLE_SPECIFIC_MICRO_CHECK_PROMPT}}
 
-*(Engine rule: wait for the player's 1–2 sentence reply, confirm or patch in 2 sentences, then advance.)*
-
----
-
-## Quick Recap
-
+<!-- REQUIRED if the style rule has a recap section (story-rpg / case-study / zero-fluff);
+     omit for socratic-mentor, whose structure ends at the boundary micro-check. -->
 - {{TAKEAWAY_1}}
 - {{TAKEAWAY_2}}
 - {{TAKEAWAY_3}}

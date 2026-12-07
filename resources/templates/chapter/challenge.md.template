@@ -6,13 +6,15 @@ archetype: "{{build | debug | spot-the-flaw | artifact | feynman-defense | trade
 octalysis_drives: [CD2, CD3]
 verify_command: "{{OPTIONAL_FOR_SCRIPT_MODE_e.g._bash_curriculum/ch01-.../challenges/verify-01.sh}}"
 rubric_path: "{{OPTIONAL_FOR_RUBRIC_OR_SOCRATIC_e.g._curriculum/ch01-.../challenges/rubrics/01-rubric.md}}"
-deliverable_path: "{{OPTIONAL_e.g._workspace/ch01/01-analysis.md_or_chat}}"
+deliverable_path: "{{OPTIONAL_e.g._workspace/ch01/01-analysis.md_or_chat}}"   # for several files use a YAML list: ["workspace/ch01/a.sql", "workspace/ch01/b.sql"]
 has_twist: false
 ---
 
 # Challenge {{CHALLENGE_NUM}}: {{CHALLENGE_TITLE}}
 
-*{{MENTOR_BRIEFING}}*
+{{OPENING_PER_STYLE_RULE}}
+<!-- story-rpg: a character brings the problem in-world. case-study: the real incident / document.
+     socratic-mentor: one framing question. zero-fluff: 1–2 sentences of what is broken and what it costs. -->
 
 ---
 
@@ -25,6 +27,8 @@ has_twist: false
 ## Setup *(remove if no local setup needed)*
 
 {{SETUP_INSTRUCTIONS_OR_STARTING_FILES}}
+<!-- Starter files live in `challenges/starter/`; a `setup-XX.sh` copies them into `workspace/chXX/`.
+     The player edits only `workspace/`. -->
 
 ---
 
@@ -36,13 +40,17 @@ has_twist: false
 - Requirement 2: {{REQ_2}}
 - Requirement 3: {{REQ_3}}
 
-*(If CD3 Bring Your Own Case applies: explain how the player may substitute their own real-world case here.)*
+<!-- If Bring Your Own Case applies, explain here how the player may substitute their own real case. -->
 
 **Where to submit:** {{DELIVERABLE_INSTRUCTION}} → then run `/verify`.
 
 ---
 
 ## Hints
+
+<!-- Read the three hints together: after Hint 3 the player must still make the key decision.
+     Each hint says where to look and what to ask, never the answer item/value/option.
+     spot-the-flaw: neither the hints nor the requirements reveal how many flaws there are or which rows/sections hold them. -->
 
 <details>
 <summary>Hint 1 — Direction</summary>
@@ -59,18 +67,8 @@ has_twist: false
 </details>
 
 <details>
-<summary>Hint 3 — Near-Answer (Framework Only, No Direct Solution Dump)</summary>
+<summary>Hint 3 — Framework & Key Clue</summary>
 
 {{HINT_3_FRAMEWORK_AND_KEY_CLUES_LEAVE_FINAL_SYNTHESIS_TO_PLAYER}}
 
 </details>
-
----
-
-## Post-Challenge Debrief Notes *(for AI engine after PASS)*
-
-- **What you did:** {{DEBRIEF_WHAT}}
-- **Why it works:** {{DEBRIEF_WHY}}
-- **Real-world connection:** {{DEBRIEF_REALWORLD}}
-- **Stress / Interview angle:** {{DEBRIEF_INTERVIEW}}
-- **Suggested Playbook Capture (CD4):** {{SUGGESTED_PLAYBOOK_BULLET}}

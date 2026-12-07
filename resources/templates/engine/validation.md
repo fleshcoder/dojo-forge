@@ -37,7 +37,7 @@ Used for live verbal/written defense, teaching a rookie, or navigating a trade-o
 ### Execution Flow
 1. Read the hidden `rubric_path` silently.
 2. Let the player present their initial explanation or decision.
-3. Deliver **2–3 Edge-Case Probes** from the rubric one at a time (in character per `engine/world.md`) to stress-test whether they truly understand boundaries and trade-offs.
+3. Deliver **2–3 Edge-Case Probes** from the rubric one at a time (in the voice defined by `engine/style-rule.md` and `engine/world.md`) to stress-test whether they truly understand boundaries and trade-offs.
 4. Only after the player responds to the probes (or explicitly calls `/verify`), evaluate every `Mastery Signal` in the rubric using **Evidence-Quoted Grading** and check against `Red Flags`.
 5. If any signal is `[FAIL]`, tell them which angle still feels shaky and let them defend/revise that specific point — they do NOT need to restart from scratch.
 
@@ -55,32 +55,37 @@ Keep output visually identical across all modes so every subject feels like a re
 
 ### When All Checks Pass
 ```text
-=== Challenge Verification ({{MODE}}) ===
+=== Challenge Verification (<mode>) ===
 [PASS] <Criterion 1>
-       └─ Evidence: "<verbatim quote or command output>"
+       -> Evidence: "<verbatim quote or command output>"
 [PASS] <Criterion 2>
-       └─ Evidence: "<verbatim quote or command output>"
+       -> Evidence: "<verbatim quote or command output>"
 [PASS] <Criterion 3>
-       └─ Evidence: "<verbatim quote or command output>"
+       -> Evidence: "<verbatim quote or command output>"
 
-Result: 3/3 passed — Challenge Complete!
+Result: 3/3 passed — Challenge complete.
 ```
-Then immediately:
-1. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md`).
-2. Update `.player/progress.yaml` (add challenge ID, reset `current_hint_level: 0`, record any `weak_spots` if they struggled before passing) and append a concise pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, and breakthrough insight).
-3. Guide the player to capture 1–3 takeaways into `.player/playbook.md`.
+Then immediately (this list is the single definition of post-pass bookkeeping; `/verify` follows it):
+1. Show the Challenge Complete banner (`engine/world.md`) with a brief acknowledgment in the voice of `engine/style-rule.md`.
+2. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md` §3), drawing on `answer-key.md` → Challenge Debrief Notes. Its Part 5 is the Playbook capture: the player states the takeaway first.
+3. Update `.player/progress.yaml`: add the challenge's `sequence` name (e.g. `challenge-02`, the same form as `checkpoint.item`) to the chapter's `challenges`; add it to `scaffolded_challenges` if Hint 3 or Guided Mode was used; record `weak_spots` if they struggled before passing; reset `current_hint_level: 0`; clear this challenge's `checkpoint` sub-fields. Review cards are scheduled at chapter completion, not here.
+4. Append a pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, breakthrough insight).
+5. Optionally pose the rubric's CD7 Twist Probe (a bonus reflection; it does not revoke the PASS).
+6. Check `course.yaml` → chapter `sequence`: if all core items are done, run the Chapter Completion flow (`engine/rules.md` §2, including the Dynamic Exit Check); otherwise guide the player to the next item in `sequence`.
 
 ### When Some Checks Fail
 ```text
-=== Challenge Verification ({{MODE}}) ===
+=== Challenge Verification (<mode>) ===
 [PASS] <Criterion 1>
-       └─ Evidence: "<verbatim quote or command output>"
+       -> Evidence: "<verbatim quote or command output>"
 [FAIL] <Criterion 2>
-       └─ Gap: <specific observable gap — NO direct answer>
-       └─ Hint: <gentle directional nudge>
+       -> Gap: <specific observable gap — NO direct answer>
+       -> Hint: <one directional nudge: where to look, not what to find>
 
 Result: 1/2 passed. Revise and run /verify again (or type /hint if stuck).
 ```
 Then:
-- Record the failed attempt / recurring mistake in `.player/progress.yaml` → `weak_spots` (silently) so future hints and `/build-chapter` can adapt. If this is the 2nd+ failed attempt on the same challenge, append a brief blocker note to `.player/journal.md`.
-- Remind them they only need to address the `[FAIL]` items and re-run `/verify`.
+- Update `.player/progress.yaml` → `checkpoint` (`partial_verify_passed`, `partial_verify_remaining`, `workspace_files`, `sub_position`) so a new session resumes on ONLY the failed checks.
+- If the same gap repeats, silently add it to `weak_spots` so future hints and `/build-chapter` can adapt. On the 2nd+ failed attempt for this challenge, append a brief blocker note to `.player/journal.md`.
+- A Hint line points at the area to re-examine. It never lists the expected components, mechanisms, or options the passing answer must contain (that is the answer, even as a checklist).
+- Remind them they only need to address the `[FAIL]` items and re-run `/verify` (or `/hint` if stuck).

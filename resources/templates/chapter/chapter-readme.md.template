@@ -1,22 +1,30 @@
 # Chapter {{CH_NUM}}: "{{CHAPTER_TITLE}}"
 
+<!--
+Player-facing; contains no answers. Write headings in course.language.
+The opening and the next-chapter hook take the form defined in engine/style-rule.md
+→ "章節開場" and "章末銜接" (zero-fluff: problem statement / unlocked -> next limitation,
+no story or suspense). Lesson and challenge tables have one row per item in BLUEPRINT.md (2–3 each).
+Octalysis codes (CD1–CD8) are design labels: keep them out of headings and body text (frontmatter fields like octalysis_drives stay).
+-->
+
 ```text
 {{OPTIONAL_ASCII_SCENE_OR_DIAGRAM}}
 ```
 
-## The Situation (CD1 / Stakes)
+## {{OPENING_HEADING_PER_STYLE_RULE}}
 
-{{CHAPTER_STORY_OR_CASE_OPENING}}
+{{CHAPTER_OPENING_PER_STYLE_RULE}}
 
 ---
 
-## What You'll Master (CD2)
+## What You'll Master
 
 - {{LEARNING_OUTCOME_1}}
 - {{LEARNING_OUTCOME_2}}
 - {{LEARNING_OUTCOME_3}}
 
-**Playbook Asset You'll Add (CD4):** {{PLAYBOOK_ADDITION_FOR_THIS_CHAPTER}}
+**Playbook Asset You'll Add:** {{PLAYBOOK_ADDITION_FOR_THIS_CHAPTER}}
 
 ---
 
@@ -36,13 +44,13 @@
 | 02 | [{{CHALLENGE_02_TITLE}}](challenges/02-{{CHALLENGE_02_SLUG}}.md) | `{{ARCHETYPE_02}}` | `{{VERIFIER_02}}` | {{CHALLENGE_02_GOAL}} |
 | 03 | [{{CHALLENGE_03_TITLE}}](challenges/03-{{CHALLENGE_03_SLUG}}.md) | `{{ARCHETYPE_03}}` | `{{VERIFIER_03}}` | {{CHALLENGE_03_GOAL}} |
 
-*(Optional CD6 Bonus Challenge: unlock after clearing core challenges)*
+<!-- Optional Bonus Challenge row: add only if this chapter has one (unlocks after core challenges). -->
 
 ---
 
-## Post-Chapter Cliffhanger (CD7)
+## {{NEXT_HOOK_HEADING_PER_STYLE_RULE}}
 
-{{CLIFFHANGER_TO_NEXT_CHAPTER}}
+{{NEXT_CHAPTER_HOOK_PER_STYLE_RULE}}
 
 ---
 

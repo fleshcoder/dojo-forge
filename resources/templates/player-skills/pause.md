@@ -13,8 +13,9 @@ Update the `checkpoint` block in `.player/progress.yaml` with:
 - `mode`: `teaching` | `challenge` | `guided` | `socratic-probe` | `review`
 - `chapter`: active chapter ID
 - `item`: active lesson or challenge (e.g., `lesson-02`, `challenge-01`)
-- `sub_position`: concrete stopping point (e.g., `"Finished 'The Mental Model' + ASCII diagram; next up: 'See It in Action'"` or `"Working on Check 3 of Challenge 02"`)
+- `sub_position`: concrete stopping point (e.g., `"Finished the mental-model section + ASCII diagram; next up: the misconception diff"` or `"Working on Check 3 of Challenge 02"`)
 - `socratic_probes_done`: list of probe numbers already answered (if in `socratic` mode)
+- `socratic_quotes`: the player's verbatim key sentence(s) for each answered probe, so grading in a new session can still quote evidence
 - `partial_verify_passed`: list of criteria already passed (if partially verified)
 - `partial_verify_remaining`: list of remaining gaps (without leaking answers)
 - `workspace_files`: paths of any files the player was editing in `workspace/`
@@ -35,4 +36,4 @@ Next step: <immediate next action>
 Open a new session anytime and type /play (or "繼續") to resume right here.
 ```
 
-Keep it warm and concise — do not lecture or add new material once they asked to pause.
+Keep it concise and in the voice of `engine/style-rule.md` — do not lecture or add new material once they asked to pause.

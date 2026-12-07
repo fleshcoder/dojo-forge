@@ -7,18 +7,20 @@ player:
   preferred_pace: normal            # slow | normal | fast
   narrative_preference: default     # default | minimal
   current_chapter: ch01-{{CH01_SLUG}}
-  current_item:                     # e.g., lesson-01 or challenge-01
   environment: {}                   # populated if engine/env-check.sh exists
 
 # Live mid-item resume checkpoint (auto-updated at micro-steps & by /pause)
+# checkpoint.item is the single record of the active lesson/challenge.
 # Enables exact cross-session resume without repeating completed sections/probes/checks.
 checkpoint:
   updated_at:                       # YYYY-MM-DD HH:MM
   mode:                             # teaching | challenge | guided | socratic-probe | review
   chapter:                          # e.g., ch01-{{CH01_SLUG}}
   item:                             # e.g., lesson-02 or challenge-01
-  sub_position:                     # exact stopping point (e.g., "After 'The Mental Model'; next: 'See It in Action'")
+  sub_position:                     # exact stopping point (e.g., "Waiting on Player Turn 2; next: the misconception diff")
   socratic_probes_done: []          # e.g., [1] (resume directly at Probe 2)
+  socratic_quotes: []               # verbatim key sentences per answered probe, for Evidence-Quoted Grading after a session change
+                                    # e.g., [{probe: 1, quote: "<player's own words>"}]
   partial_verify_passed: []         # checks already passed on an in-progress challenge
   partial_verify_remaining: []      # remaining gaps to fix on an in-progress challenge
   workspace_files: []               # files actively edited (e.g., workspace/ch01/analysis.md)
@@ -27,23 +29,23 @@ checkpoint:
 # Tracks recurring blockers so /hint, /review, and /build-chapter adapt to you
 weak_spots: []
 # Example:
-# - concept: "cash-flow-vs-profit"
+# - concept: "{{EXAMPLE_CONCEPT_SLUG_FROM_THIS_COURSE}}"
 #   chapter: ch01
-#   notes: "Initially confused revenue growth with operating cash flow"
+#   notes: "{{EXAMPLE_MISCONCEPTION_FROM_THIS_COURSE}}"
 
 # Spaced-repetition queue populated after chapter completion
 review_queue: []
 # Example:
 # - card_id: "ch01-1"
-#   concept: "operating-cash-flow"
+#   concept: "{{EXAMPLE_CONCEPT_SLUG_FROM_THIS_COURSE}}"
 #   interval_days: 3
 #   next_review_at: "2026-12-06"
 
 chapters:
   ch01-{{CH01_SLUG}}:
     status: not-started             # not-started | in-progress | completed | skipped
-    lessons: []
-    challenges: []
+    lessons: []                     # sequence names, e.g. [lesson-01, lesson-02] (same form as checkpoint.item)
+    challenges: []                  # sequence names, e.g. [challenge-01]
     scaffolded_challenges: []       # challenges passed using Hint 3 or Guided Mode (triggers targeted Exit Check)
     bonus_completed: false
     exit_check_passed: false

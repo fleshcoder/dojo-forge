@@ -7,7 +7,7 @@ description: Show the player's dojo progress, skills unlocked, Playbook status, 
 
 Read `course.yaml`, `.player/progress.yaml`, `.player/playbook.md` (count sections/entries), and `.player/journal.md` (count logged entries / latest date), then display a clean ASCII dashboard:
 
-```text
+```console
 === {{COURSE_TITLE}} — Dojo Progress ===
 
 Ch01: <Title>                                [COMPLETED]
