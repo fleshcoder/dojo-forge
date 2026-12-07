@@ -23,21 +23,38 @@
 
 ### 方式一：透過 `skills` CLI 安裝（推薦）
 
+需要 Node.js 22.20 以上。
+
 ```bash
-npx skills add <your-github-username>/dojo-forge
+npx skills add fleshcoder/dojo-forge -g
 ```
 
-### 方式二：手動安裝到本機全域 Skills
+- `-g` 裝到使用者目錄，任何資料夾都能用。dojo-forge 是用來開新道場的，建議裝成全域；不加 `-g` 只會裝進當下的專案。
+- CLI 會問要裝給哪些 AI 工具（Claude Code、Codex、Cursor 等）。只裝給 Claude Code 可加 `-a claude-code`。
+- 想固定版本，用 `fleshcoder/dojo-forge@<tag>`。
+
+更新與移除：
+
+```bash
+npx skills update -g
+npx skills remove -g dojo-forge
+```
+
+### 方式二：用 git clone 手動安裝
 
 依你使用的 AI 工具選擇對應目錄：
 
 ```bash
-# Antigravity / 通用 .agents 標準
-git clone https://github.com/<your-github-username>/dojo-forge.git ~/.agents/skills/dojo-forge
+# Codex、Antigravity 等讀 ~/.agents/skills 的工具
+git clone https://github.com/fleshcoder/dojo-forge.git ~/.agents/skills/dojo-forge
 
 # Claude Code
-git clone https://github.com/<your-github-username>/dojo-forge.git ~/.claude/skills/dojo-forge
+git clone https://github.com/fleshcoder/dojo-forge.git ~/.claude/skills/dojo-forge
 ```
+
+更新時在該目錄執行 `git pull`。兩個工具都要用的話，clone 一份，另一個目錄用 `ln -s` 指過去，就不用更新兩次。
+
+裝好後要開新的 session，AI 工具才會讀到 dojo-forge。
 
 ---
 
