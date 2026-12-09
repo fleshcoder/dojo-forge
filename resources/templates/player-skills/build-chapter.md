@@ -39,7 +39,7 @@ Create `curriculum/chXX-<slug>/`. Write all prose and section headings in `cours
    - The challenge file contains the task only: no reference solution, expected conclusion, or debrief notes.
    - If the player had `weak_spots` in earlier chapters, weave a natural callback into one challenge.
 4. Independent Verifiers:
-   - For `script` challenges: create per-challenge `verify-XX.sh` (or test file); put starter files in `challenges/starter/` and a `setup-XX.sh` that copies them into `workspace/chXX/`. No resource/port collisions across challenges. NEVER print answers on `FAIL`.
+   - For `script` challenges: create per-challenge `verify-XX.sh` (or test file); put starter files in `challenges/starter/` and a `setup-XX.sh` that copies them into `workspace/chXX/`. No resource/port collisions across challenges. Verifiers ignore a `TASK.md` in the deliverable directory (the engine writes it; see `engine/rules.md` → Task sheet). NEVER print answers on `FAIL`.
    - For `rubric` / `socratic` challenges: create `challenges/rubrics/XX-rubric.md` with Binary Observable Checks (each stating its threshold explicitly, e.g. "all four segments" or "at least 2 of A/B/C"), Red Flags, Edge-Case Probes (for `socratic`), and an optional CD7 Twist Probe.
 5. `quiz.md`: 5 scenario-based skip-level questions + 3–5 spaced-repetition Review Card prompts. Questions and prompts only, no answers and no concept tags. Spread the correct letters across A–D (no letter correct more than twice) and keep the correct option about as long as the distractors.
 6. `answer-key.md` (engine only, the chapter's single home for answers), with five sections:

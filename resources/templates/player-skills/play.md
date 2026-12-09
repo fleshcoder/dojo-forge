@@ -31,7 +31,7 @@ Check if `.player/progress.yaml` exists.
 ### Returning Player (Cross-Session Resume)
 1. Read `.player/progress.yaml` (especially `checkpoint` and `review_queue`) and skim the latest entries in `.player/journal.md`.
 2. **Check for an active mid-item `checkpoint`** (`checkpoint.item` and `checkpoint.sub_position` are non-empty):
-   - Also read the active lesson/challenge file and any files listed in `checkpoint.workspace_files` so you have full ground truth without asking the player to repeat themselves.
+   - Also read the active lesson/challenge file and any files listed in `checkpoint.workspace_files` so you have full ground truth without asking the player to repeat themselves. If the active item is a challenge, end the recap with where its task is written: the task section of the deliverable file, or the challenge file's path for a `chat` deliverable.
    - Give a **3-sentence max recap**: where they stopped (`sub_position`), what is already done (`partial_verify_passed` or `socratic_probes_done`), and the exact next micro-step (`open_question` or next section/probe).
    - **Never restart the lesson or challenge from scratch** unless the player asks to replay it.
    - If `review_queue` has due items, mention a quick 1-minute warm-up is optional, then ask: *"Resume right from `[sub_position]`, or do a quick 1-min `/review` first?"*

@@ -19,7 +19,7 @@ Used for non-code deliverables (`workspace/chXX/...`) or structured written anal
 
 ### Strict Anti-Sycophancy Rules (Mandatory)
 1. Read the hidden rubric file specified in `rubric_path` (e.g., `challenges/rubrics/01-rubric.md`). **NEVER show the raw rubric file to the player.**
-2. If the challenge expects a file in `workspace/`, read that actual file first. If it doesn't exist or is empty, stop and tell the player where to put their work.
+2. If the challenge expects a file in `workspace/`, read that actual file first. If it doesn't exist or its answer section is empty, stop and tell the player where to put their work. Grade only the player's answer: the copied task section and `TASK.md` (`engine/rules.md` → Task sheet) never count as evidence.
 3. Evaluate every **Binary Check** in the rubric independently as `[PASS]` or `[FAIL]`.
 4. **Evidence-Quoted Grading (Non-Negotiable)**:
    - To mark ANY check as `[PASS]`, you **MUST quote a verbatim snippet** from the player's file or message that directly satisfies the criterion.
