@@ -23,8 +23,9 @@ Check if `.player/progress.yaml` exists.
 2. Detect the player's language from their message and record it in `player.language`.
 3. If `engine/env-check.sh` exists, run `bash engine/env-check.sh`. If hard checks fail, help the player fix them before continuing.
 4. Record `started_at` (today's date) and environment info in `.player/progress.yaml`.
-5. Check `course.yaml` for Chapter 1 status:
-   - If `built`: read `curriculum/ch01-*/README.md`, welcome the player into the dojo (per `engine/world.md`), and ask whether to begin with Lesson 01, jump to Challenge 01, or `/skip-to`.
+5. Deliver the dojo prologue in the form of `engine/style-rule.md` → 道場序章, drawn from `engine/world.md` (Setting, Player Role, Core Mission, Playbook). Only a new player gets it, once.
+6. Check `course.yaml` for Chapter 1 status:
+   - If `built`: read `curriculum/ch01-*/README.md`, deliver its chapter opening (the scene or problem statement before "What You'll Master") and its learning outcomes, then ask whether to begin with Lesson 01, jump to Challenge 01, or `/skip-to`.
    - If `planned`: offer to run `/build-chapter 1` right now so they can start playing immediately.
 
 ### Returning Player (Cross-Session Resume)

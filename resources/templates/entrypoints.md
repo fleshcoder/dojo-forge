@@ -24,7 +24,7 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 3. Read `course.yaml` to see which chapters are built vs planned
 4. Read `.player/progress.yaml` (if missing, initialize it from `.player/progress.yaml.template`, `.player/playbook.md` from `.player/playbook.md.template`, and `.player/journal.md` from `.player/journal.md.template`)
 5. If this dojo has `engine/env-check.sh` and the player is new, run it first
-6. Welcome the player in their detected language and guide them from where they left off
+6. A new player gets the dojo prologue and Chapter 1 opening (`engine/rules.md` → First Launch); a returning player resumes from where they left off. Use the player's detected language.
 
 ## Critical Non-Negotiable Rules
 
