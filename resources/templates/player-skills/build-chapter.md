@@ -9,11 +9,11 @@ argument-hint: "<chapter-number>"
 You are forging Chapter `$ARGUMENTS` of **{{COURSE_TITLE}}** from `planned` into a complete, playable `built` chapter.
 
 ## Step 0: If the Chapter Is Already Built
-If `course.yaml` marks Chapter `$ARGUMENTS` as `built`, this is a rebuild (for example, to get the current dojo-forge format). Check `.player/progress.yaml` for this chapter: any entry in `lessons` / `challenges`, `status` other than `not-started`, `checkpoint.chapter` on it with an item, `review_queue` cards from it, or files in `workspace/chXX/`.
+If `course.yaml` marks Chapter `$ARGUMENTS` as `built`, this is a rebuild (for example, to get the current dojo-forge format). It counts as played if `.player/progress.yaml` has any entry in this chapter's `lessons` / `challenges`, `status: completed`, or `review_queue` cards from it, or if `workspace/chXX/` has files. A `checkpoint` that only points at the chapter's first item, waiting to start, does not count.
 - **Never played**: tell the player in one line that the old chapter will be backed up and rebuilt, then continue.
 - **Played**: list what would no longer match the new chapter (completed lessons and challenges, review cards, workspace answers) and ask the player to choose: reset this chapter's progress, or cancel. Rebuild only if they choose reset.
 
-Before rebuilding, move `curriculum/chXX-*/` (and, if resetting, `workspace/chXX/`) to `.forge-backup/<YYYYMMDD-HHMM>/` with their relative paths, and make sure `.gitignore` ignores `.forge-backup/`. If resetting, set this chapter in `.player/progress.yaml` back to the template's defaults, remove its `review_queue` cards and the weak spots tied to it, and clear `checkpoint` if it points into this chapter; leave every other chapter's progress, `.player/playbook.md`, and `.player/journal.md` as they are. The rebuilt chapter keeps the topics and learning objectives in `BLUEPRINT.md`.
+Before rebuilding, move `curriculum/chXX-*/` (and, if resetting, `workspace/chXX/`) to `.forge-backup/<YYYYMMDD-HHMM>/` with their relative paths, and make sure `.gitignore` ignores `.forge-backup/`. If resetting, set this chapter in `.player/progress.yaml` back to the template's defaults, remove its `review_queue` cards and the weak spots tied to it, and reset its `status` to `not-started`. In both cases, if `checkpoint` points into this chapter, point it at the rebuilt chapter's first `sequence` item and clear its sub-fields. Leave every other chapter's progress, `.player/playbook.md`, and `.player/journal.md` as they are. The rebuilt chapter keeps the topics and learning objectives in `BLUEPRINT.md`.
 
 ## Step 1: Load Blueprint, Research & Player Signals
 Read:
