@@ -8,6 +8,13 @@ argument-hint: "<chapter-number>"
 
 You are forging Chapter `$ARGUMENTS` of **{{COURSE_TITLE}}** from `planned` into a complete, playable `built` chapter.
 
+## Step 0: If the Chapter Is Already Built
+If `course.yaml` marks Chapter `$ARGUMENTS` as `built`, this is a rebuild (for example, to get the current dojo-forge format). Check `.player/progress.yaml` for this chapter: any entry in `lessons` / `challenges`, `status` other than `not-started`, `checkpoint.chapter` on it with an item, `review_queue` cards from it, or files in `workspace/chXX/`.
+- **Never played**: tell the player in one line that the old chapter will be backed up and rebuilt, then continue.
+- **Played**: list what would no longer match the new chapter (completed lessons and challenges, review cards, workspace answers) and ask the player to choose: reset this chapter's progress, or cancel. Rebuild only if they choose reset.
+
+Before rebuilding, move `curriculum/chXX-*/` (and, if resetting, `workspace/chXX/`) to `.forge-backup/<YYYYMMDD-HHMM>/` with their relative paths, and make sure `.gitignore` ignores `.forge-backup/`. If resetting, set this chapter in `.player/progress.yaml` back to the template's defaults, remove its `review_queue` cards and the weak spots tied to it, and clear `checkpoint` if it points into this chapter; leave every other chapter's progress, `.player/playbook.md`, and `.player/journal.md` as they are. The rebuilt chapter keeps the topics and learning objectives in `BLUEPRINT.md`.
+
 ## Step 1: Load Blueprint, Research & Player Signals
 Read:
 - `course.yaml` and `BLUEPRINT.md` (find Chapter `$ARGUMENTS` specification)
@@ -56,7 +63,7 @@ Create `curriculum/chXX-<slug>/`. Write all prose and section headings in `cours
 - Spoiler check: read the new `README.md`, lessons, challenges, and `quiz.md` (and any lines this chapter adds to `engine/world.md`) and confirm no heading or body text shows Octalysis codes (CD1–CD8) and none of them states a micro-check answer, quiz answer, card answer, reference solution, or debrief conclusion (HTML comments count). Those belong only in `answer-key.md` and `challenges/rubrics/`.
 - For any `script` verifier (if the environment allows), smoke-test both directions in a temporary copy of the project, never in this project's `workspace/` or `.player/`: the unsolved starter state must FAIL, and the reference solution from `answer-key.md` must PASS. Delete the temporary copy afterwards.
 - For any `rubric` / `socratic` verifier: verify every criterion is binary/observable and has Red Flags.
-- Update `course.yaml`: change Chapter `$ARGUMENTS` status from `planned` to `built`.
+- Update `course.yaml`: change Chapter `$ARGUMENTS` status from `planned` to `built` (a rebuilt chapter stays `built`).
 
 ## Step 4: Announce & Invite
 Briefly summarize what was forged for Chapter `$ARGUMENTS` (mentioning any personalization based on their Playbook or past weak spots) and ask if they want to dive into Lesson 01 or Challenge 01 right away.

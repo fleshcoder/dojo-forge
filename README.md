@@ -74,7 +74,7 @@ Phase 2: 主動研究萃取         查資料或讀你給的檔案 → 產出概
     ↓
 Phase 3: 藍圖與檢核 [確認 2]  提出完整路線圖與八角動機配置（BLUEPRINT.md），拍板後才動工
     ↓
-Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 9 個玩家指令，先建好第 1 章可馬上開玩
+Phase 4: 鍛造骨架 + Ch01      套用通用引擎、多工具入口與 10 個玩家指令，先建好第 1 章可馬上開玩
     ↓
 Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防資源衝突、煙霧測試）後交付
 ```
@@ -91,7 +91,18 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 - `/progress` — 查看能力樹解鎖進度、個人 Playbook 累積量與待複習概念
 - `/skip-to <N>` — 老手跳章（需通過被跳過章節的情境測驗 ≥ 80%）
 - `/review` — 間隔複習抽考，補回快生鏽的概念
-- `/build-chapter <N>` — 依藍圖、你的卡關紀錄（`weak_spots`）與 Playbook 動態鍛造下一章
+- `/build-chapter <N>` — 依藍圖、你的卡關紀錄（`weak_spots`）與 Playbook 動態鍛造下一章；對已建好的章節使用則用新版重建（玩過的章節會先問你要不要重置該章進度）
+- `/upgrade` — 把道場的引擎與指令升級到本機安裝的最新 dojo-forge（不動進度、作答與已建章節）
+
+### 已經在玩的道場怎麼更新？
+
+先把 dojo-forge 更新到新版（`npx skills update -g` 或 `git pull`），再到道場資料夾裡輸入 `/upgrade`（或說「把這座道場更新到最新的 dojo-forge」）。1.1.0 以前生成的道場還沒有 `/upgrade`，第一次請用說的，升級完就有了。
+
+- **會換新**：引擎規則、教學風格規則、玩家指令與入口檔。道場自己加過的內容會先列出來，讓你決定保留或移除。
+- **只補欄位**：`world.md`、`course.yaml` 缺少的新欄位，先給你看過、確認後才寫入。
+- **不會動**：已建好的章節、你的進度與作答（`.player/`、`workspace/`）。新的課文規則從下一次 `/build-chapter` 開始套用。
+
+被換掉的檔案會先備份到道場的 `.forge-backup/`。每座道場的 `course.yaml` 會記錄 `forge_version`，看得出它是哪一版生成的。
 
 ---
 
@@ -141,7 +152,8 @@ Phase 5: 品質驗收與交接       跑 QA 檢查清單（防答案洩漏、防
 
 ```text
 dojo-forge/
-├── SKILL.md                             # 主控制流程（5 階段 + 逐章鍛造模式）
+├── SKILL.md                             # 主控制流程（5 階段 + 逐章鍛造模式 + 升級既有道場）
+├── VERSION                              # 目前版本，生成道場時寫入 course.yaml 的 forge_version
 ├── scripts/
 │   └── check_ascii_diagram.py           # 支援 CJK 雙倍寬度的 ASCII 圖機械檢核器（預設 88 欄）
 ├── references/
@@ -149,11 +161,12 @@ dojo-forge/
 │   ├── styles/                          # 4 份獨立風格 Sub-Rules（story-rpg / case-study / socratic-mentor / zero-fluff）
 │   ├── verification-and-archetypes.md   # 三種驗收模式、知識型題型與防放水護欄
 │   ├── visual-teaching-guide.md         # 三層視覺教學指南（Terminal ASCII / SVG HTML / 動態流程）
+│   ├── upgrade-existing-dojo.md         # 把既有道場升級到新版的流程
 │   └── qa-checklist.md                  # 交付前品質驗收清單（含風格純度檢核）
 └── resources/templates/
     ├── entrypoints.md                   # 多 AI 編輯器入口模板與 .gitignore
     ├── engine/                          # 通用引擎（rules / validation / engagement / world）
-    ├── player-skills/                   # 生成專案內建的 9 個玩家指令模板
+    ├── player-skills/                   # 生成專案內建的 10 個玩家指令模板
     ├── chapter/                         # 章節、課程、挑戰、隱藏 rubric、quiz、答案檔（answer-key）模板
     └── state/                           # course.yaml、progress.yaml、playbook.md、journal.md 模板
 ```

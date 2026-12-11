@@ -11,7 +11,7 @@ Read `course.yaml` and `.player/progress.yaml`. Determine all uncompleted chapte
 
 ## Step 2: Administer Skip-Level Quiz
 For each skipped chapter:
-1. If the chapter is `built`: read `curriculum/chXX-*/quiz.md` and present its 5 scenario questions (without showing answers). Grade with the same chapter's `answer-key.md` → Skip-Level Quiz Answers, read silently.
+1. If the chapter is `built`: read `curriculum/chXX-*/quiz.md` and present its 5 scenario questions (without showing answers). Grade with the same chapter's `answer-key.md` → Skip-Level Quiz Answers, read silently (no `answer-key.md` in an older chapter: see `engine/rules.md` → Files From an Older Version).
 2. If the chapter is `planned`: read `BLUEPRINT.md` and `_research/` and construct 5 scenario-based diagnostic questions covering that chapter's core pitfalls and concepts.
 3. Wait for the player's answers and grade fairly (threshold: **>= 80%**, i.e., 4/5).
 

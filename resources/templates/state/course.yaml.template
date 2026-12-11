@@ -3,6 +3,7 @@ course:
   title: "{{COURSE_TITLE}}"
   slug: "{{COURSE_SLUG}}"
   language: "{{COURSE_LANGUAGE}}"   # e.g. zh-TW; every curriculum file is written in this language
+  forge_version: "{{FORGE_VERSION}}"   # dojo-forge version that generated or last upgraded this dojo (the skill's VERSION file)
   domain_type: "{{technical | knowledge | hybrid}}"
   style_mode: "{{story-rpg | case-study | socratic-mentor | zero-fluff}}"
   verifiers_used: [{{VERIFIERS_ACTUALLY_USED_e.g._script, rubric}}]   # hybrids are listed as e.g. rubric+socratic

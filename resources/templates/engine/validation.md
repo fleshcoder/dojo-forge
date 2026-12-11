@@ -19,7 +19,7 @@ Used for non-code deliverables (`workspace/chXX/...`) or structured written anal
 
 ### Strict Anti-Sycophancy Rules (Mandatory)
 1. Read the hidden rubric file specified in `rubric_path` (e.g., `challenges/rubrics/01-rubric.md`). **NEVER show the raw rubric file to the player.**
-2. If the challenge expects a file in `workspace/`, read that actual file first. If it doesn't exist or its answer section is empty, stop and tell the player where to put their work. Grade only the player's answer: the copied task section and `TASK.md` (`engine/rules.md` → Task sheet) never count as evidence.
+2. If the challenge expects a file in `workspace/`, read that actual file first. If it doesn't exist or its answer section is empty, and the player has not submitted the answer in chat where the challenge allows it, stop and tell the player where to put their work. Grade only the player's answer: the copied task section and `TASK.md` (`engine/rules.md` → Task sheet) never count as evidence.
 3. Evaluate every **Binary Check** in the rubric independently as `[PASS]` or `[FAIL]`.
 4. **Evidence-Quoted Grading (Non-Negotiable)**:
    - To mark ANY check as `[PASS]`, you **MUST quote a verbatim snippet** from the player's file or message that directly satisfies the criterion.
@@ -67,7 +67,7 @@ Result: 3/3 passed — Challenge complete.
 ```
 Then immediately (this list is the single definition of post-pass bookkeeping; `/verify` follows it):
 1. Show the Challenge Complete banner (`engine/world.md`) with a brief acknowledgment in the voice of `engine/style-rule.md`.
-2. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md` §3), drawing on `answer-key.md` → Challenge Debrief Notes. Its Part 5 is the Playbook capture: the player states the takeaway first.
+2. Deliver the **5-Part Post-Mission Debrief** (`engine/rules.md` §3), drawing on `answer-key.md` → Challenge Debrief Notes (an older chapter without `answer-key.md`: see `engine/rules.md` → Files From an Older Version). Its Part 5 is the Playbook capture: the player states the takeaway first.
 3. Update `.player/progress.yaml`: add the challenge's `sequence` name (e.g. `challenge-02`, the same form as `checkpoint.item`) to the chapter's `challenges`; add it to `scaffolded_challenges` if Hint 3 or Guided Mode was used; record `weak_spots` if they struggled before passing; reset `current_hint_level: 0`; clear this challenge's `checkpoint` sub-fields. Review cards are scheduled at chapter completion, not here.
 4. Append a pass entry to `.player/journal.md` (date, attempts/hints used, initial blocker if any, breakthrough insight).
 5. Optionally pose the rubric's CD7 Twist Probe (a bonus reflection; it does not revoke the PASS).

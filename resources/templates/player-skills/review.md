@@ -10,7 +10,7 @@ description: Run a quick 1-2 minute spaced-repetition refresher on completed cha
 2. Prioritize:
    - Concepts whose `next_review_at` is today or overdue
    - Concepts listed in `weak_spots`
-3. Pull matching card prompts from `curriculum/chXX-*/quiz.md` (the **Review Cards** section) and their answers from the same chapter's `answer-key.md` → Review Card Answers (read silently; reveal only after the player answers) — if none are due yet, pick 2 random cards from completed chapters and let the player know it's an extra polish round.
+3. Pull matching card prompts from `curriculum/chXX-*/quiz.md` (the **Review Cards** section) and their answers from the same chapter's `answer-key.md` → Review Card Answers (no `answer-key.md` in an older chapter: see `engine/rules.md` → Files From an Older Version) (read silently; reveal only after the player answers) — if none are due yet, pick 2 random cards from completed chapters and let the player know it's an extra polish round.
 
 ## Step 2: Rapid-Fire Interactive Check
 - Present **one card at a time** (short scenario question — not rote memorization).

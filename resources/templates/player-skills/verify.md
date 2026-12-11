@@ -7,7 +7,7 @@ argument-hint: "[challenge-number]"
 # Verify Challenge Completion
 
 ## Step 1: Identify Challenge & Verifier
-1. Read `engine/validation.md` and `.player/progress.yaml`.
+1. Read `engine/validation.md`, `.player/progress.yaml`, and `engine/rules.md` → Files From an Older Version (for a chapter without `answer-key.md`).
 2. Locate the target challenge file (`curriculum/chXX-*/challenges/XX-*.md`), using `$ARGUMENTS` if provided or the active challenge otherwise.
 3. Inspect its YAML frontmatter (`verifier`, `verify_command`, `rubric_path`, `deliverable_path`).
 

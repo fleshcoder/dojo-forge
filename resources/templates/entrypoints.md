@@ -45,6 +45,7 @@ When the user says "let's play", "start", "開始", "繼續", or opens this proj
 - `/skip-to <N>` ("跳到第 N 章") — Jump ahead by passing skip-level quizzes (>= 80%)
 - `/review` ("複習") — Quick 2-minute spaced-repetition review of past concepts
 - `/build-chapter <N>` ("建立第 N 章") — Forge the next planned chapter using `BLUEPRINT.md` and your learning history
+- `/upgrade` ("升級道場") — Upgrade this dojo's engine and commands to the latest installed dojo-forge
 {{OPTIONAL_ENV_COMMANDS}}
 
 ## Project Structure
@@ -80,6 +81,7 @@ Structured commands are available in `.claude/skills/`:
 - `/skip-to` — Skip ahead with quiz (>= 80%)
 - `/review` — Spaced-repetition quick review
 - `/build-chapter` — Forge the next planned chapter tailored to your progress
+- `/upgrade` — Upgrade this dojo to the latest installed dojo-forge
 ```
 
 ---

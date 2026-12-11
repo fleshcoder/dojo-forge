@@ -3,7 +3,7 @@ name: dojo-forge
 description: >-
   當使用者想把一個主題或手上的資料（關鍵字、書籍、PDF、筆記、程式碼庫）做成可以邊做邊練、跨多次 session 推進的互動式學習專案（Dojo）時使用。
   例如「我想有系統地學 XX 並實際練習」「幫我做一個學習專案」「把這份資料變成互動課程」「建立一個練習道場」「用 dojo-forge」；
-  也用於在既有 Dojo 專案中要求「繼續做第 N 章」「幫我建下一章」。
+  也用於在既有 Dojo 專案中要求「繼續做第 N 章」「幫我建下一章」，或「把這座道場更新到最新的 dojo-forge」「升級道場」。
   不適用於：只想快速理解一個概念、問一個問題，或只要一份摘要／講義而不需要練習專案。
 ---
 
@@ -34,6 +34,7 @@ Phase 5: 品質驗收與交接
 ```
 
 > **若使用者是回到既有的 Dojo 專案要求「繼續做第 N 章」**：跳過 Phase 1–4，直接執行下方「逐章鍛造模式」。
+> **若使用者要把既有道場更新到最新版**：跳過 Phase 1–5，執行下方「升級既有道場模式」。
 
 ---
 
@@ -109,7 +110,7 @@ Phase 5: 品質驗收與交接
 ### Phase 4：鍛造專案骨架（與第 1 章）
 
 先讀 [visual-teaching-guide.md](./references/visual-teaching-guide.md)（教材內圖表的規範），再依 `resources/templates/` 建立完整的獨立學習專案。
-- **務必將所有 `{{placeholder}}` 替換成該專案真實內容，禁止殘留範例字串或他案名稱。** 模板中以 `<角括號>` 標示的欄位是道場執行時才填的值，保留原樣。
+- **務必將所有 `{{placeholder}}` 替換成該專案真實內容，禁止殘留範例字串或他案名稱。** 模板中以 `<角括號>` 標示的欄位是道場執行時才填的值，保留原樣。`course.yaml` 的 `forge_version` 填本 skill 根目錄 `VERSION` 的內容。
 - **語言分工**：玩家會讀的教材（專案與章節 `README.md`、lessons、challenges、`quiz.md`、`engine/world.md`、`.player/*.template` 的標題）一律寫成 `course.language`。引擎和指令檔（`AGENTS.md` 等入口檔、`engine/rules|validation|engagement.md`、玩家技能）保留模板英文。`answer-key.md` 與 rubric 的段落標題保留英文名稱（可加上 `course.language` 對照），因為引擎靠這些名稱找段落。YAML 鍵名、檔名與指令一律保留英文。專業術語依領域慣例：從業者本來就用英文的（程式、SQL、雲端等）保留英文；從業者用 `course.language` 讀寫的（例如台灣的財報、法律、醫護），用當地用語，第一次出現時括號附英文。選定後全課程寫法一致。
 - **刪掉模板的撰寫說明**：模板裡的 `<!-- ... -->` 撰寫註解、`*(Repeat for …)*`、`*(remove if …)*` 之類的括號說明，以及不適用的選配段落（例如非 `script` 題的 `Setup` 與 `verify_command`），產出時刪除。
 
@@ -137,7 +138,8 @@ Phase 5: 品質驗收與交接
 │   ├── progress/SKILL.md
 │   ├── skip-to/SKILL.md
 │   ├── review/SKILL.md
-│   └── build-chapter/SKILL.md         # 按需逐步鍛造下一章的核心技能！
+│   ├── build-chapter/SKILL.md         # 按需逐步鍛造下一章的核心技能！
+│   └── upgrade/SKILL.md               # 把道場升級到本機安裝的最新 dojo-forge
 ├── .claude/skills/                    # 與 .agents/skills/ 同步，確保 Claude Code 開箱即用
 ├── engine/
 │   ├── rules.md                       # 通用教學／挑戰／陪跑規則＋語言＋5 段復盤＋Playbook 沉澱
@@ -201,3 +203,9 @@ Phase 5: 品質驗收與交接
 1. 讀取該專案的 `.claude/skills/build-chapter/SKILL.md`（或 `.agents/skills/build-chapter/SKILL.md`），**依它的步驟執行**。逐章鍛造的流程（要讀哪些檔、如何依 `.player/` 的弱點與 Playbook 動態適配、自我 QA）只定義在那一份，這裡不重複。
 2. 若專案沒有該檔（舊版道場），改讀本 Skill 的 [build-chapter.md](./resources/templates/player-skills/build-chapter.md) 照做。
 3. 完成後跑 [qa-checklist.md](./references/qa-checklist.md) 的 B、C 兩區。
+
+---
+
+## 升級既有道場模式
+
+當使用者在既有道場輸入 `/upgrade`，或要求更新到最新版 dojo-forge 時，照 [upgrade-existing-dojo.md](./references/upgrade-existing-dojo.md) 執行：只換新引擎、風格規則、玩家指令與入口檔，補上缺少的設定欄位（確認後才寫），不動已建好的課程，也絕不碰 `.player/` 與 `workspace/`。

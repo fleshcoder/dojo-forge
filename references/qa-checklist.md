@@ -8,11 +8,12 @@
 
 - [ ] **無殘留佔位符**：全域搜尋 `{{` 與 `}}`，確認所有模板變數皆已替換為本道場真實內容，**包含 `.player/*.template` 裡的 `{{COURSE_TITLE}}`、`{{CH01_SLUG}}` 等**。執行時才填的欄位一律是 `<角括號>`（如 `<chapter title>`），不在此檢查範圍。模板的撰寫註解（`<!-- ... -->`、`*(Repeat for …)*`、`*(remove if …)*`）也已刪除。
 - [ ] **多工具入口齊全**：根目錄具備 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.cursorrules`、`.windsurfrules`、`.clinerules`、`.github/copilot-instructions.md`；`AGENTS.md` 以外的入口檔皆指向 `AGENTS.md`，所有入口檔都重申挑戰模式禁代答鐵律。
-- [ ] **玩家技能同步**：`.agents/skills/` 與 `.claude/skills/` 都包含完整玩家指令（`play`、`pause`、`hint`、`verify`、`next`、`progress`、`skip-to`、`review`、`build-chapter`），兩邊內容一致。
+- [ ] **玩家技能同步**：`.agents/skills/` 與 `.claude/skills/` 都包含完整玩家指令（`play`、`pause`、`hint`、`verify`、`next`、`progress`、`skip-to`、`review`、`build-chapter`、`upgrade`），兩邊內容一致。
 - [ ] **風格 Sub-Rule 獨立鎖定**：目標道場具備 `engine/style-rule.md`（僅複製選定的 1 份 `references/styles/<style>.md`，無其他風格殘留），且通過該檔案底部的「風格純度禁忌（Style Purity Checks）」。
 - [ ] **課程語言一致**：`course.yaml` 有 `course.language`，所有教材的正文與段落標題都用這個語言（專業術語依 SKILL.md「語言分工」的術語規則）。
 - [ ] **狀態保護**：`.gitignore` 已忽略 `.player/progress.yaml`、`.player/playbook.md`、`.player/journal.md`，但保留 `!.player/*.template`。
 - [ ] **研究原料紮實**：`_research/` 內 3 份文件（`01-concept-map.md`、`02-common-pitfalls.md`、`03-real-world-scenarios.md`）皆具實質領域深度，非泛泛大綱，且第一行都有 `ENGINE ONLY — spoilers` 標示。
+- [ ] **版本紀錄**：`course.yaml` 的 `course.forge_version` 等於本 skill 根目錄 `VERSION` 的內容。
 - [ ] **藍圖與設定同步**：`course.yaml` 中的章節清單、slug、驗收類型與 `BLUEPRINT.md` 完全一致，已建章節標為 `built`，未建章節標為 `planned`。
 
 ---
